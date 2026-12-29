@@ -1,0 +1,26 @@
+# Arquitetura
+
+O Poke é um monólito modular ([ADR 0001](../adr/0001-modular-monolith.md)). Cada módulo de produto é uma fatia vertical com até quatro camadas.
+
+| Camada         | Responsabilidade                            | Pode depender de    |
+| -------------- | ------------------------------------------- | ------------------- |
+| Domain         | Entidades, regras e contratos de repository | Nada externo        |
+| Application    | Casos de uso, DTOs e schemas                | Domain              |
+| Infrastructure | Prisma, adapters e mapeamento               | Domain, Application |
+| Presentation   | Views, ViewModels, hooks e componentes      | Application         |
+
+As camadas passam a existir com o primeiro módulo que precisar delas, na Sprint 2.
+
+## O que existe hoje
+
+`GET /api/health` já segue a direção de dependência desejada:
+
+1. A [rota](../../src/app/api/health/route.ts) aguarda a requisição, monta as dependências e traduz o resultado em HTTP.
+2. O [caso de uso](../../src/core/health/get-system-health.ts) decide o estado e não conhece Prisma nem Next.js.
+3. O [cliente do banco](../../src/core/database/client.ts) executa a consulta.
+
+Responde 200 quando o banco está acessível e 503 quando não está. O erro vai para o log do servidor; a resposta não traz detalhes. O teste confirma a conexão, não a aplicação das migrations.
+
+## Configuração
+
+As variáveis de ambiente são validadas em [`env.ts`](../../src/core/config/env.ts), usado pela aplicação e pela CLI do Prisma.

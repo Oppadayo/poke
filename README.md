@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Poke
 
-## Getting Started
+Portal pessoal de desenvolvimento para centralizar projetos, repositórios, documentação e ambientes.
 
-First, run the development server:
+**Estado atual:** base técnica (Sprint 0). Ainda não há funcionalidades de produto. Veja o [roadmap](docs/product/roadmap.md).
+
+## Requisitos
+
+- Node.js 24 ou superior
+- npm 11
+
+## Instalação
 
 ```bash
+npm install
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra <http://localhost:3000>. Para confirmar a conexão com o banco, acesse <http://localhost:3000/api/health>:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```json
+{ "status": "ok", "checks": { "database": "up" } }
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+O arquivo SQLite é criado na primeira consulta. O Prisma Client é gerado durante o `npm install`.
 
-## Learn More
+## Comandos
 
-To learn more about Next.js, take a look at the following resources:
+| Comando                       | Função                                           |
+| ----------------------------- | ------------------------------------------------ |
+| `npm run dev`                 | Servidor de desenvolvimento                      |
+| `npm run build` / `npm start` | Build e execução de produção                     |
+| `npm run lint`                | ESLint                                           |
+| `npm run format`              | Formata com Prettier                             |
+| `npm run typecheck`           | Verificação de tipos                             |
+| `npm test`                    | Testes unitários, de componentes e de integração |
+| `npm run test:e2e`            | Testes E2E (exige `npm run build` antes)         |
+| `npm run db:migrate`          | Cria e aplica migrations                         |
+| `npm run db:studio`           | Abre o Prisma Studio                             |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Segurança
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+O Poke não tem autenticação e escuta apenas em `localhost`. Não o exponha em rede.
 
-## Deploy on Vercel
+## Documentação
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Configuração do ambiente](docs/development/setup.md)
+- [Arquitetura](docs/architecture/overview.md)
+- [Convenções](docs/development/conventions.md) e [testes](docs/development/testing.md)
+- [Decisões arquiteturais](docs/adr/)
+- [Progresso](docs/development/PROGRESS.md)

@@ -1,0 +1,9 @@
+// Models are introduced by the sprint that needs them (Project and Component: Sprint 2).
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}

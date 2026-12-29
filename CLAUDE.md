@@ -1,0 +1,37 @@
+@AGENTS.md
+
+# Poke
+
+Portal pessoal de desenvolvimento: monólito modular em Next.js (App Router), TypeScript strict, Prisma 7 e SQLite.
+Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de começar: ele diz em que sprint o projeto está.
+
+## Fluxo de trabalho
+
+- Uma sprint por vez, conforme [docs/product/roadmap.md](docs/product/roadmap.md). Pare ao final e aguarde autorização para a próxima.
+- Antes da sprint: apresente objetivo, plano, arquivos, dependências, riscos e critérios de aceite.
+- Ao finalizar: rode todas as verificações, corrija as falhas e atualize `PROGRESS.md` e `CHANGELOG.md`.
+- Não faça operações destrutivas nem commits sem autorização.
+
+## Verificações
+
+`npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (nesta ordem: o E2E usa o build).
+
+## Regras de código
+
+- Código, arquivos, identificadores e commits em inglês. Interface e documentação em português brasileiro.
+- `domain` não importa React, Next.js, Prisma nem integrações. Tipos gerados pelo Prisma não saem de `infrastructure` e `core/database`.
+- Endpoints validam a entrada, executam o caso de uso e devolvem a resposta. Server Components chamam casos de uso diretamente, não endpoints internos.
+- Crie camadas, interfaces e pastas só quando tiverem responsabilidade concreta.
+- Instale dependências só na sprint que as usa. Consulte os [ADRs](docs/adr/) antes de atualizar Prisma, TypeScript ou jsdom.
+- Nunca apresente dados fictícios como reais.
+
+## Armadilhas
+
+- `cacheComponents` está ativo: `export const dynamic` não é aceito. Chame `await connection()` antes de consultar o SQLite por requisição, ou a consulta pode ser executada no build.
+- No Prisma 7, `migrate dev` não executa `generate` nem o seed.
+- O cliente gerado fica em `src/generated/prisma`, fora do Git, e é recriado no `postinstall`.
+
+## Segurança
+
+- Credenciais só no servidor e só em `.env`. Nunca em logs, respostas ou código.
+- Não há autenticação: o servidor escuta apenas em `localhost`. Não altere isso antes de implementar controle de acesso.
