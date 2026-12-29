@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { messages } from "@/shared/i18n";
 import { TooltipProvider } from "@/shared/components/ui/tooltip";
 import { Breadcrumbs } from "./breadcrumbs";
@@ -19,7 +20,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background px-2 md:px-8">
             <MobileMenu />
-            <Breadcrumbs />
+            <div className="min-w-0 flex-1">
+              <Suspense>
+                <Breadcrumbs />
+              </Suspense>
+            </div>
             <ThemeToggle />
           </header>
           <main

@@ -62,6 +62,11 @@ Linhas de texto corrido têm no máximo 65 caracteres.
 | `StatusIndicator` | Estado com forma, cor e texto                             |
 | `EmptyState`      | Ausência de dados, com motivo e próximo passo             |
 | `ErrorState`      | Falha, com ação de recuperação                            |
+| `InlineError`     | Falha de uma parte da página, com nova tentativa          |
+| `Field`           | Rótulo, dica e erro ligados ao controle                   |
+| `FormDialog`      | Formulário curto sem sair da página                       |
+| `ConfirmDialog`   | Exclusão; explica o motivo quando está bloqueada          |
+| `Pagination`      | Aparece só quando há mais de uma página                   |
 | `Skeleton`        | Carregamento, com as dimensões do conteúdo final          |
 | `Button`          | `default` para a ação principal; `outline` para as demais |
 
@@ -71,6 +76,8 @@ Linhas de texto corrido têm no máximo 65 caracteres.
 - **Carregando:** esqueleto no local do conteúdo, anunciado a leitores de tela.
 - **Vazio:** diz o que falta, por quê e o que fazer agora.
 - **Erro:** mensagem sem detalhes internos e um botão para tentar de novo.
+- **Validação:** o erro aparece no campo e o foco vai para o primeiro inválido.
+- **Sucesso:** toast breve com o nome do registro. Erros nunca ficam só em toast.
 - **Módulo futuro:** marcado como "Em breve", sem controles que não funcionam.
 
 ## Movimento

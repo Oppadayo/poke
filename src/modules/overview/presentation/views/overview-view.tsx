@@ -2,12 +2,16 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { checkSystemHealth } from "@/core/health/check-system-health";
-import { EmptyState } from "@/shared/components/common/empty-state";
+import { getCatalog } from "@/modules/catalog/infrastructure/catalog";
 import { PageHeader } from "@/shared/components/common/page-header";
 import { Section } from "@/shared/components/common/section";
 import { Button } from "@/shared/components/ui/button";
 import { messages } from "@/shared/i18n";
 import { ModuleList } from "../components/module-list";
+import {
+  ProjectSummary,
+  ProjectSummarySkeleton,
+} from "../components/project-summary";
 import { RefreshButton } from "../components/refresh-button";
 import {
   SystemStatus,
@@ -19,21 +23,28 @@ async function LiveSystemStatus() {
   return <SystemStatus health={await checkSystemHealth()} />;
 }
 
+async function LiveProjectSummary() {
+  await connection();
+  return <ProjectSummary summary={await getCatalog().projects.summarize()} />;
+}
+
 export function OverviewView() {
   const { projects, system, modules } = messages.overview;
   return (
     <>
       <PageHeader title={messages.modules.overview.name} />
-      <Section id="projects" title={projects.title}>
-        <EmptyState
-          title={projects.emptyTitle}
-          description={projects.emptyDescription}
-          action={
-            <Button asChild>
-              <Link href="/settings">{projects.openSettings}</Link>
-            </Button>
-          }
-        />
+      <Section
+        id="projects"
+        title={projects.title}
+        action={
+          <Button asChild variant="outline">
+            <Link href="/catalog">{projects.openCatalog}</Link>
+          </Button>
+        }
+      >
+        <Suspense fallback={<ProjectSummarySkeleton />}>
+          <LiveProjectSummary />
+        </Suspense>
       </Section>
       <Section id="system" title={system.title} action={<RefreshButton />}>
         <Suspense fallback={<SystemStatusSkeleton />}>

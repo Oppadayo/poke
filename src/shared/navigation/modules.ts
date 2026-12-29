@@ -20,7 +20,7 @@ export interface PortalModule {
 
 export const productModules: PortalModule[] = [
   { id: "overview", href: "/overview", icon: LayoutList, available: true },
-  { id: "catalog", href: "/catalog", icon: Boxes, available: false },
+  { id: "catalog", href: "/catalog", icon: Boxes, available: true },
   {
     id: "repositories",
     href: "/repositories",

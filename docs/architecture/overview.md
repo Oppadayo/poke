@@ -9,11 +9,11 @@ O Poke é um monólito modular ([ADR 0001](../adr/0001-modular-monolith.md)). Ca
 | Infrastructure | Prisma, adapters e mapeamento               | Domain, Application |
 | Presentation   | Views, ViewModels, hooks e componentes      | Application         |
 
-As camadas passam a existir com o primeiro módulo que precisar delas, na Sprint 2.
+O [catálogo](../../src/modules/catalog/) é o módulo de referência: tem as quatro camadas e uma [raiz de composição](../../src/modules/catalog/infrastructure/catalog.ts) que liga os casos de uso ao Prisma. O fluxo de dados está no [ADR 0004](../adr/0004-catalog-data-flow.md) e os endpoints, na [referência da API](api.md).
 
-## O que existe hoje
+## Health check
 
-`GET /api/health` já segue a direção de dependência desejada:
+`GET /api/health` segue a mesma direção de dependência:
 
 1. A [rota](../../src/app/api/health/route.ts) aguarda a requisição e traduz o resultado em HTTP.
 2. O [caso de uso](../../src/core/health/get-system-health.ts) decide o estado e não conhece Prisma nem Next.js.

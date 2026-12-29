@@ -15,3 +15,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Navegação com menu recolhível, gaveta em telas pequenas e trilha.
 - Visão geral com a situação do sistema e dos módulos.
 - Configurações de tema, salvas no navegador.
+- Catálogo de projetos e componentes: cadastro, edição, exclusão, pesquisa, filtros e paginação.
+- API de projetos e componentes, com erros padronizados.
+- Indicadores do catálogo na visão geral.
+- Seed com dados de exemplo para desenvolvimento.

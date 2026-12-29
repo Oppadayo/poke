@@ -23,12 +23,15 @@ Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de come�
 - Endpoints validam a entrada, executam o caso de uso e devolvem a resposta. Server Components chamam casos de uso diretamente, não endpoints internos.
 - Crie camadas, interfaces e pastas só quando tiverem responsabilidade concreta.
 - Instale dependências só na sprint que as usa. Consulte os [ADRs](docs/adr/) antes de atualizar Prisma, TypeScript ou jsdom.
+- Módulos novos seguem `src/modules/catalog`. Endpoints usam `handleRoute`, `parseQuery` e `parseBody`; erros são `AppError` com código, traduzido na interface.
+- Migrations aplicadas não são editadas; crie outra.
 - Nunca apresente dados fictícios como reais.
 - Leia [docs/ux/design-system.md](docs/ux/design-system.md) antes de alterar a interface. Use os tokens, nunca cores soltas. Textos ficam em `src/shared/i18n/pt-BR.ts`.
 
 ## Armadilhas
 
 - `cacheComponents` está ativo: `export const dynamic` não é aceito. Chame `await connection()` antes de consultar o SQLite por requisição, ou a consulta pode ser executada no build.
+- O Next mantém páginas visitadas montadas e ocultas. Envolva formulários em `ResetOnNavigation` e, nos testes, use `getByRole`.
 - No Prisma 7, `migrate dev` não executa `generate` nem o seed.
 - O cliente gerado fica em `src/generated/prisma`, fora do Git, e é recriado no `postinstall`.
 

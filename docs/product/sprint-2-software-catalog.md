@@ -1,6 +1,6 @@
 # Sprint 2: Software Catalog
 
-Escopo detalhado, registrado em 2026-12-29. A execução depende da aprovação da Sprint 1.
+Escopo detalhado, registrado em 2026-12-29. Implementado.
 
 **Objetivo:** cadastrar, organizar, consultar e gerenciar projetos e seus componentes. O cadastro é manual; a integração com o GitHub fica para a Sprint 3.
 
@@ -26,7 +26,7 @@ Escopo detalhado, registrado em 2026-12-29. A execução depende da aprovação 
 | lifecycle            | Enum            |
 | createdAt, updatedAt | DateTime        |
 
-A definir no plano da sprint: valores dos enums, regra de exclusão de projeto com componentes e unicidade do slug de componente.
+Definido na execução: os valores dos enums e as regras de exclusão e unicidade estão no [modelo de dados](../architecture/data-model.md).
 
 ## Entregas
 

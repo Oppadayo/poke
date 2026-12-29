@@ -13,10 +13,9 @@ export default defineConfig({
   use: { baseURL, trace: "on-first-retry" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npm run start -- -p ${port}`,
+    command: `node tests/e2e/serve.mjs ${port}`,
     url: baseURL,
     reuseExistingServer: false,
     timeout: 30_000,
-    env: { DATABASE_URL: "file:./prisma/e2e.db" },
   },
 });

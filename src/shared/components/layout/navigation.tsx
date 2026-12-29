@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 import { messages } from "@/shared/i18n";
 import {
   findActiveModule,
   productModules,
   settingsModule,
+  type ModuleId,
   type PortalModule,
 } from "@/shared/navigation/modules";
 import {
@@ -20,9 +22,26 @@ interface NavigationProps {
   onNavigate?: () => void;
 }
 
-export function Navigation({ iconOnly = false, onNavigate }: NavigationProps) {
-  const activeId = findActiveModule(usePathname())?.id;
+/** The pathname is unknown while prerendering dynamic routes, hence Suspense. */
+export function Navigation(props: NavigationProps) {
+  return (
+    <Suspense fallback={<NavigationList {...props} />}>
+      <ActiveNavigation {...props} />
+    </Suspense>
+  );
+}
 
+function ActiveNavigation(props: NavigationProps) {
+  return (
+    <NavigationList {...props} activeId={findActiveModule(usePathname())?.id} />
+  );
+}
+
+function NavigationList({
+  iconOnly = false,
+  onNavigate,
+  activeId,
+}: NavigationProps & { activeId?: ModuleId }) {
   const renderItem = ({ id, href, icon: Icon, available }: PortalModule) => (
     <li key={id}>
       <Tooltip>

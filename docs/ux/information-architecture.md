@@ -1,14 +1,17 @@
 # Arquitetura da informação
 
-| Rota             | Módulo        | Conteúdo                     | Estado     |
-| ---------------- | ------------- | ---------------------------- | ---------- |
-| `/`              |               | Redireciona para `/overview` | Disponível |
-| `/overview`      | Visão geral   | Projetos, sistema e módulos  | Disponível |
-| `/catalog`       | Catálogo      | Projetos e componentes       | Sprint 2   |
-| `/repositories`  | Repositórios  | Repositórios do GitHub       | Sprint 3   |
-| `/documentation` | Documentação  | Documentos por projeto       | Sprint 4   |
-| `/environments`  | Ambientes     | URLs e disponibilidade       | Sprint 4   |
-| `/settings`      | Configurações | Aparência                    | Disponível |
+| Rota                   | Módulo        | Conteúdo                         | Estado     |
+| ---------------------- | ------------- | -------------------------------- | ---------- |
+| `/`                    |               | Redireciona para `/overview`     | Disponível |
+| `/overview`            | Visão geral   | Projetos, sistema e módulos      | Disponível |
+| `/catalog`             | Catálogo      | Projetos, com pesquisa e filtros | Disponível |
+| `/catalog/new`         | Catálogo      | Cadastro de projeto              | Disponível |
+| `/catalog/[slug]`      | Catálogo      | Detalhes e componentes           | Disponível |
+| `/catalog/[slug]/edit` | Catálogo      | Edição de projeto                | Disponível |
+| `/repositories`        | Repositórios  | Repositórios do GitHub           | Sprint 3   |
+| `/documentation`       | Documentação  | Documentos por projeto           | Sprint 4   |
+| `/environments`        | Ambientes     | URLs e disponibilidade           | Sprint 4   |
+| `/settings`            | Configurações | Aparência                        | Disponível |
 
 ## Navegação
 

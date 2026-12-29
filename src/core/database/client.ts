@@ -6,14 +6,26 @@ export function createPrismaClient(url: string): PrismaClient {
   return new PrismaClient({ adapter: new PrismaBetterSqlite3({ url }) });
 }
 
-const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
+interface CachedClient {
+  source: unknown;
+  client: Pick<PrismaClient, "$disconnect">;
+}
 
-/** Kept on globalThis so hot reload in development reuses the connection. */
+const globalCache = globalThis as unknown as { pokePrisma?: CachedClient };
+
+/**
+ * Kept on globalThis so hot reload in development reuses the connection.
+ * Regenerating Prisma creates a new class, which replaces the cached client
+ * without a restart. Clients are proxies, so `instanceof` does not work here.
+ */
 export function getPrismaClient(): PrismaClient {
-  globalForPrisma.prisma ??= createPrismaClient(
-    parseEnv(process.env).DATABASE_URL,
-  );
-  return globalForPrisma.prisma;
+  const cached = globalCache.pokePrisma;
+  if (cached?.source === PrismaClient) return cached.client as PrismaClient;
+
+  void cached?.client.$disconnect();
+  const client = createPrismaClient(parseEnv(process.env).DATABASE_URL);
+  globalCache.pokePrisma = { source: PrismaClient, client };
+  return client;
 }
 
 export async function pingDatabase(client: PrismaClient): Promise<void> {

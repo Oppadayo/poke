@@ -7,3 +7,51 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+enum ProjectStatus {
+  active
+  paused
+  archived
+}
+
+enum ComponentType {
+  web
+  api
+  mobile
+  service
+  library
+}
+
+enum ComponentLifecycle {
+  experimental
+  production
+  deprecated
+}
+
+model Project {
+  id          String        @id @default(uuid())
+  name        String
+  slug        String        @unique
+  description String?
+  status      ProjectStatus @default(active)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  components  Component[]
+
+  @@index([status])
+}
+
+model Component {
+  id          String             @id @default(uuid())
+  projectId   String
+  name        String
+  slug        String
+  description String?
+  type        ComponentType
+  lifecycle   ComponentLifecycle @default(experimental)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  project     Project            @relation(fields: [projectId], references: [id], onDelete: Restrict)
+
+  @@unique([projectId, slug])
+}

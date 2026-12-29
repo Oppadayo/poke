@@ -2,6 +2,7 @@ import { cn } from "@/shared/utils/cn";
 
 const shapes = {
   success: "rounded-full bg-success",
+  warning: "bg-warning",
   danger: "rotate-45 bg-destructive",
   neutral: "rounded-full border border-input",
 };

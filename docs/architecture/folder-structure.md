@@ -1,12 +1,15 @@
 # Estrutura de pastas
 
 ```text
-prisma/                 schema e, a partir da Sprint 2, migrations
+prisma/                 schema, migrations e seed
 src/app/                rotas, layouts e endpoints
 src/core/config/        validação do ambiente
 src/core/database/      cliente Prisma
 src/core/health/        caso de uso do health check
-src/modules/            módulos de produto (overview, settings)
+src/modules/            módulos de produto (overview, catalog, settings)
+src/core/errors/        erros da aplicação
+src/core/http/          validação e respostas dos endpoints
+src/shared/api/         cliente HTTP da interface
 src/shared/components/  componentes reutilizáveis (ui/ = Shadcn)
 src/shared/i18n/        textos da interface
 src/shared/navigation/  módulos do menu
