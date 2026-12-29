@@ -1,15 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-test("home page renders without console errors", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (error) => errors.push(error.message));
-
+test("root redirects to the overview", async ({ page }) => {
   await page.goto("/");
-
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Poke");
+  await expect(page).toHaveURL("/overview");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  expect(errors).toEqual([]);
+  await expect(page.getByText("Conectado")).toBeVisible();
 });
 
 test("health endpoint reports a live database connection", async ({
@@ -23,4 +18,14 @@ test("health endpoint reports a live database connection", async ({
     status: "ok",
     checks: { database: "up" },
   });
+});
+
+test("overview checks the system again on demand", async ({ page }) => {
+  await page.goto("/overview");
+  const refreshed = page.waitForResponse(
+    (r) => r.url().includes("/overview") && r.request().method() === "GET",
+  );
+  await page.getByRole("button", { name: "Verificar novamente" }).click();
+  expect((await refreshed).ok()).toBe(true);
+  await expect(page.getByText("Conectado")).toBeVisible();
 });

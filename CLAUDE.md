@@ -24,6 +24,7 @@ Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de come�
 - Crie camadas, interfaces e pastas só quando tiverem responsabilidade concreta.
 - Instale dependências só na sprint que as usa. Consulte os [ADRs](docs/adr/) antes de atualizar Prisma, TypeScript ou jsdom.
 - Nunca apresente dados fictícios como reais.
+- Leia [docs/ux/design-system.md](docs/ux/design-system.md) antes de alterar a interface. Use os tokens, nunca cores soltas. Textos ficam em `src/shared/i18n/pt-BR.ts`.
 
 ## Armadilhas
 

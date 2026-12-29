@@ -9,4 +9,5 @@
 
 - Testes de integração usam um banco real em pasta temporária, nunca o banco de desenvolvimento.
 - O E2E sobe o servidor na porta 3100 com `prisma/e2e.db`.
+- O E2E verifica todas as rotas com axe, nos dois temas, em 320 px e 1280 px. Inclua cada rota nova em `tests/e2e/shell.spec.ts`.
 - Respostas controladas de serviços externos são aceitas em testes, nunca na aplicação.

@@ -15,9 +15,10 @@ As camadas passam a existir com o primeiro módulo que precisar delas, na Sprint
 
 `GET /api/health` já segue a direção de dependência desejada:
 
-1. A [rota](../../src/app/api/health/route.ts) aguarda a requisição, monta as dependências e traduz o resultado em HTTP.
+1. A [rota](../../src/app/api/health/route.ts) aguarda a requisição e traduz o resultado em HTTP.
 2. O [caso de uso](../../src/core/health/get-system-health.ts) decide o estado e não conhece Prisma nem Next.js.
-3. O [cliente do banco](../../src/core/database/client.ts) executa a consulta.
+3. A [montagem](../../src/core/health/check-system-health.ts) liga o caso de uso ao banco e é usada pela rota e pela visão geral.
+4. O [cliente do banco](../../src/core/database/client.ts) executa a consulta.
 
 Responde 200 quando o banco está acessível e 503 quando não está. O erro vai para o log do servidor; a resposta não traz detalhes. O teste confirma a conexão, não a aplicação das migrations.
 

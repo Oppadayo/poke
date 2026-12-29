@@ -11,3 +11,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - Endpoint `GET /api/health`, com verificação do banco.
 - Testes com Vitest, Testing Library e Playwright.
 - Pipeline de CI no GitHub Actions.
+- Design system com temas claro e escuro.
+- Navegação com menu recolhível, gaveta em telas pequenas e trilha.
+- Visão geral com a situação do sistema e dos módulos.
+- Configurações de tema, salvas no navegador.

@@ -2,7 +2,7 @@
 
 Portal pessoal de desenvolvimento para centralizar projetos, repositórios, documentação e ambientes.
 
-**Estado atual:** base técnica (Sprint 0). Ainda não há funcionalidades de produto. Veja o [roadmap](docs/product/roadmap.md).
+**Estado atual:** navegação, temas e visão geral (Sprint 1). O cadastro de projetos ainda não existe. Veja o [roadmap](docs/product/roadmap.md).
 
 ## Requisitos
 
@@ -47,6 +47,7 @@ O Poke não tem autenticação e escuta apenas em `localhost`. Não o exponha em
 
 - [Configuração do ambiente](docs/development/setup.md)
 - [Arquitetura](docs/architecture/overview.md)
+- [Design system](docs/ux/design-system.md) e [arquitetura da informação](docs/ux/information-architecture.md)
 - [Convenções](docs/development/conventions.md) e [testes](docs/development/testing.md)
 - [Decisões arquiteturais](docs/adr/)
 - [Progresso](docs/development/PROGRESS.md)
