@@ -25,7 +25,7 @@ export const productModules: PortalModule[] = [
     id: "repositories",
     href: "/repositories",
     icon: GitBranch,
-    available: false,
+    available: true,
   },
   {
     id: "documentation",

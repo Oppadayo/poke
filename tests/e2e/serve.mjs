@@ -1,9 +1,16 @@
-// Starts the production build on a clean database owned by the E2E tests.
+// Starts the production build on a clean database owned by the E2E tests,
+// connected to a simulated GitHub.
 import { spawn, spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
+import { createFakeGitHub } from "../support/fake-github.mjs";
 
 const port = process.argv[2];
-const env = { ...process.env, DATABASE_URL: "file:./prisma/e2e.db" };
+const env = {
+  ...process.env,
+  DATABASE_URL: "file:./prisma/e2e.db",
+  GITHUB_TOKEN: "test-token",
+  GITHUB_API_URL: await createFakeGitHub().listen(),
+};
 for (const suffix of ["", "-journal", "-wal", "-shm"]) {
   rmSync(`prisma/e2e.db${suffix}`, { force: true });
 }

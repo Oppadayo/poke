@@ -11,13 +11,24 @@ const statusByCode: Record<AppErrorCode, number> = {
   not_found: 404,
   conflict: 409,
   project_has_components: 409,
+  integration_not_configured: 409,
+  integration_not_connected: 409,
+  sync_in_progress: 409,
+  provider_unauthorized: 502,
+  provider_forbidden: 502,
+  provider_not_found: 404,
+  provider_rate_limited: 429,
+  provider_unavailable: 502,
 };
 
-function errorResponse(status: number, code: string, fields?: FieldErrors) {
-  return Response.json({ error: { code, fields } }, { status });
+function errorResponse(
+  status: number,
+  error: { code: string; fields?: FieldErrors; retryAt?: Date },
+) {
+  return Response.json({ error }, { status });
 }
 
-/** Turns thrown errors into the standard `{ error: { code, fields } }` body. */
+/** Turns thrown errors into the standard `{ error: { code } }` body. */
 export async function handleRoute(
   action: () => Promise<Response>,
 ): Promise<Response> {
@@ -25,10 +36,11 @@ export async function handleRoute(
     return await action();
   } catch (error) {
     if (error instanceof AppError) {
-      return errorResponse(statusByCode[error.code], error.code, error.fields);
+      const { code, fields, retryAt } = error;
+      return errorResponse(statusByCode[code], { code, fields, retryAt });
     }
     console.error("Unhandled API error", error);
-    return errorResponse(500, "internal_error");
+    return errorResponse(500, { code: "internal_error" });
   }
 }
 

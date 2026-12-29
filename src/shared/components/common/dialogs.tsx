@@ -50,7 +50,12 @@ export function FormDialog({
 interface ConfirmDialogProps extends DialogProps {
   description: string;
   /** Omit when the action is blocked; only the close button is shown. */
-  confirm?: { label: string; onConfirm: () => void; isPending: boolean };
+  confirm?: {
+    label: string;
+    pendingLabel?: string;
+    onConfirm: () => void;
+    isPending: boolean;
+  };
   error?: string;
   onCloseAutoFocus?: (event: Event) => void;
 }
@@ -95,7 +100,9 @@ export function ConfirmDialog({
                 disabled={confirm.isPending}
                 onClick={confirm.onConfirm}
               >
-                {confirm.isPending ? messages.actions.deleting : confirm.label}
+                {confirm.isPending
+                  ? (confirm.pendingLabel ?? messages.actions.deleting)
+                  : confirm.label}
               </Button>
             )}
           </div>

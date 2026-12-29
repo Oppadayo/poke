@@ -1,4 +1,4 @@
-import { apiRequest } from "@/shared/api/api-client";
+import { apiRequest, toQuery } from "@/shared/api/api-client";
 import type { Page } from "@/shared/types/page";
 import type {
   ComponentDto,
@@ -16,14 +16,6 @@ export interface ProjectListParams {
   q: string;
   status?: ProjectStatus;
   page: number;
-}
-
-function toQuery(params: Record<string, string | number | undefined>) {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(params)) {
-    if (value) query.set(key, String(value));
-  }
-  return query;
 }
 
 export const projectsApi = {

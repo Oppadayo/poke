@@ -3,6 +3,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { checkSystemHealth } from "@/core/health/check-system-health";
 import { getCatalog } from "@/modules/catalog/infrastructure/catalog";
+import { getIntegrations } from "@/modules/integrations/infrastructure/integrations";
+import { getRepositories } from "@/modules/repositories/infrastructure/repositories";
+import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 import { PageHeader } from "@/shared/components/common/page-header";
 import { Section } from "@/shared/components/common/section";
 import { Button } from "@/shared/components/ui/button";
@@ -13,6 +16,7 @@ import {
   ProjectSummarySkeleton,
 } from "../components/project-summary";
 import { RefreshButton } from "../components/refresh-button";
+import { RepositorySummary } from "../components/repository-summary";
 import {
   SystemStatus,
   SystemStatusSkeleton,
@@ -28,8 +32,18 @@ async function LiveProjectSummary() {
   return <ProjectSummary summary={await getCatalog().projects.summarize()} />;
 }
 
+async function LiveRepositorySummary() {
+  await connection();
+  const [summary, { integration }] = await Promise.all([
+    getRepositories().summarize(),
+    getIntegrations().getStatus("github"),
+  ]);
+  return <RepositorySummary summary={summary} status={integration?.status} />;
+}
+
 export function OverviewView() {
   const { projects, system, modules } = messages.overview;
+  const repositories = messages.repositories.summary;
   return (
     <>
       <PageHeader title={messages.modules.overview.name} />
@@ -44,6 +58,19 @@ export function OverviewView() {
       >
         <Suspense fallback={<ProjectSummarySkeleton />}>
           <LiveProjectSummary />
+        </Suspense>
+      </Section>
+      <Section
+        id="repositories"
+        title={repositories.title}
+        action={
+          <Button asChild variant="outline">
+            <Link href="/repositories">{repositories.open}</Link>
+          </Button>
+        }
+      >
+        <Suspense fallback={<ListSkeleton />}>
+          <LiveRepositorySummary />
         </Suspense>
       </Section>
       <Section id="system" title={system.title} action={<RefreshButton />}>

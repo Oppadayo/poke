@@ -100,6 +100,50 @@
   }
 }
 
+/* Third-party Markdown, whose elements cannot receive utility classes. */
+@layer components {
+  .markdown {
+    @apply max-w-[75ch] space-y-4 leading-6 wrap-anywhere;
+
+    h2 {
+      @apply text-xl font-semibold;
+    }
+    h3 {
+      @apply text-base font-semibold;
+    }
+    h4,
+    h5,
+    h6 {
+      @apply font-semibold;
+    }
+    ul {
+      @apply list-disc space-y-1 pl-5;
+    }
+    ol {
+      @apply list-decimal space-y-1 pl-5;
+    }
+    blockquote {
+      @apply border-l-2 pl-4 text-muted-foreground;
+    }
+    code {
+      @apply rounded-sm bg-muted px-1 py-0.5 font-mono text-xs;
+    }
+    pre {
+      @apply overflow-x-auto rounded-md border bg-card p-4;
+    }
+    pre code {
+      @apply bg-transparent p-0 wrap-normal;
+    }
+    th,
+    td {
+      @apply border px-3 py-2 text-left wrap-normal;
+    }
+    img {
+      @apply inline-block h-auto max-w-full;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

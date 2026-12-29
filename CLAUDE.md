@@ -24,6 +24,7 @@ Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de come�
 - Crie camadas, interfaces e pastas só quando tiverem responsabilidade concreta.
 - Instale dependências só na sprint que as usa. Consulte os [ADRs](docs/adr/) antes de atualizar Prisma, TypeScript ou jsdom.
 - Módulos novos seguem `src/modules/catalog`. Endpoints usam `handleRoute`, `parseQuery` e `parseBody`; erros são `AppError` com código, traduzido na interface.
+- Serviços externos ficam em `src/integrations`, atrás de um contrato de domínio, com timeout e erros `provider_*`.
 - Migrations aplicadas não são editadas; crie outra.
 - Nunca apresente dados fictícios como reais.
 - Leia [docs/ux/design-system.md](docs/ux/design-system.md) antes de alterar a interface. Use os tokens, nunca cores soltas. Textos ficam em `src/shared/i18n/pt-BR.ts`.
@@ -33,9 +34,12 @@ Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de come�
 - `cacheComponents` está ativo: `export const dynamic` não é aceito. Chame `await connection()` antes de consultar o SQLite por requisição, ou a consulta pode ser executada no build.
 - O Next mantém páginas visitadas montadas e ocultas. Envolva formulários em `ResetOnNavigation` e, nos testes, use `getByRole`.
 - No Prisma 7, `migrate dev` não executa `generate` nem o seed.
+- `router.refresh()` pendente desfaz `history.replaceState`. Em telas com estado na URL, atualize o cache do TanStack Query.
+- No Windows, execute o Vitest com `C:` maiúsculo no caminho; com `c:`, nenhum teste carrega.
 - O cliente gerado fica em `src/generated/prisma`, fora do Git, e é recriado no `postinstall`.
 
 ## Segurança
 
 - Credenciais só no servidor e só em `.env`. Nunca em logs, respostas ou código.
+- `src/proxy.ts` recusa hosts não locais. Não o remova enquanto não houver autenticação.
 - Não há autenticação: o servidor escuta apenas em `localhost`. Não altere isso antes de implementar controle de acesso.

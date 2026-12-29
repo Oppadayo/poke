@@ -1,13 +1,11 @@
 import { handleRoute, parseBody, parseQuery } from "@/core/http/route-handler";
-import {
-  toPageDto,
-  toProjectDto,
-} from "@/modules/catalog/application/dtos/catalog-dtos";
+import { toProjectDto } from "@/modules/catalog/application/dtos/catalog-dtos";
 import {
   createProjectSchema,
   listProjectsSchema,
 } from "@/modules/catalog/application/schemas/project-schemas";
 import { getCatalog } from "@/modules/catalog/infrastructure/catalog";
+import { toPageDto } from "@/shared/types/page";
 
 export const GET = (request: Request) =>
   handleRoute(async () => {

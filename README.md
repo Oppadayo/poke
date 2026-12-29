@@ -2,7 +2,7 @@
 
 Portal pessoal de desenvolvimento para centralizar projetos, repositórios, documentação e ambientes.
 
-**Estado atual:** catálogo de projetos e componentes, visão geral e temas (Sprint 2). A integração com o GitHub ainda não existe. Veja o [roadmap](docs/product/roadmap.md).
+**Estado atual:** catálogo de projetos e componentes, integração de leitura com o GitHub e visão geral (Sprint 3). Veja o [roadmap](docs/product/roadmap.md).
 
 ## Requisitos
 
@@ -26,6 +26,10 @@ Abra <http://localhost:3000>. Para confirmar a conexão com o banco, acesse <htt
 
 O `db:deploy` cria o arquivo SQLite e aplica as migrations. Execute-o também depois de atualizar o código. O Prisma Client é gerado durante o `npm install`.
 
+## GitHub
+
+A integração é opcional. Crie um token de leitura, defina `GITHUB_TOKEN` no `.env` e conecte em **Configurações > Integrações**. O passo a passo está em [Conectar o GitHub](docs/development/github.md).
+
 ## Comandos
 
 | Comando                       | Função                                                   |
@@ -44,7 +48,7 @@ O `db:deploy` cria o arquivo SQLite e aplica as migrations. Execute-o também de
 
 ## Segurança
 
-O Poke não tem autenticação e escuta apenas em `localhost`. Não o exponha em rede.
+O Poke não tem autenticação e escuta apenas em `localhost`. Não o exponha em rede. O token do GitHub fica só no servidor.
 
 ## Documentação
 

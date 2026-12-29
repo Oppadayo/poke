@@ -12,3 +12,7 @@ export interface Page<T> extends PageRequest {
 export function clampPage({ page, pageSize }: PageRequest, total: number) {
   return Math.min(page, Math.max(1, Math.ceil(total / pageSize)));
 }
+
+export function toPageDto<T, D>(page: Page<T>, toDto: (item: T) => D): Page<D> {
+  return { ...page, items: page.items.map(toDto) };
+}

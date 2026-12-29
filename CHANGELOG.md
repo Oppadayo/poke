@@ -19,3 +19,10 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 - API de projetos e componentes, com erros padronizados.
 - Indicadores do catálogo na visão geral.
 - Seed com dados de exemplo para desenvolvimento.
+- Integração com o GitHub, somente leitura: conexão por token, importação em lote, sincronização manual com histórico e vínculo com projetos e componentes.
+- Detalhes do repositório: README, commits, branches, pull requests, issues, Actions, releases e tags.
+- Indicadores dos repositórios na visão geral.
+
+### Segurança
+
+- O servidor recusa requisições cujo `Host` não seja local.

@@ -11,12 +11,15 @@ Para os testes E2E, instale o navegador uma vez: `npx playwright install chromiu
 
 ## Variáveis de ambiente
 
-| Variável       | Padrão                 | Descrição                                  |
-| -------------- | ---------------------- | ------------------------------------------ |
-| `DATABASE_URL` | `file:./prisma/dev.db` | Arquivo SQLite, relativo à raiz do projeto |
+| Variável         | Padrão                   | Descrição                                             |
+| ---------------- | ------------------------ | ----------------------------------------------------- |
+| `DATABASE_URL`   | `file:./prisma/dev.db`   | Arquivo SQLite, relativo à raiz do projeto            |
+| `GITHUB_TOKEN`   | vazio                    | Token de leitura; veja [Conectar o GitHub](github.md) |
+| `GITHUB_API_URL` | `https://api.github.com` | API do GitHub; aceita só HTTPS ou `localhost`         |
 
 ## Problemas comuns
 
+- **"Forbidden host":** abra o Poke por `localhost` ou `127.0.0.1`. Outros endereços são recusados.
 - **`better-sqlite3` não carrega:** o binário nativo depende da versão do Node. Após trocar de versão, execute `npm rebuild better-sqlite3`.
 - **Health check retorna 503:** confira `DATABASE_URL`. A pasta do arquivo precisa existir.
 - **As páginas mostram erro, mas o health check responde 200:** faltam migrations. Execute `npm run db:deploy`.

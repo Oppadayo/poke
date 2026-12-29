@@ -1,4 +1,4 @@
-// Models are introduced by the sprint that needs them (Project and Component: Sprint 2).
+// Models are introduced by the sprint that needs them.
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -29,29 +29,123 @@ enum ComponentLifecycle {
 }
 
 model Project {
-  id          String        @id @default(uuid())
-  name        String
-  slug        String        @unique
-  description String?
-  status      ProjectStatus @default(active)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  components  Component[]
+  id           String        @id @default(uuid())
+  name         String
+  slug         String        @unique
+  description  String?
+  status       ProjectStatus @default(active)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  components   Component[]
+  repositories Repository[]
 
   @@index([status])
 }
 
 model Component {
-  id          String             @id @default(uuid())
-  projectId   String
-  name        String
-  slug        String
-  description String?
-  type        ComponentType
-  lifecycle   ComponentLifecycle @default(experimental)
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
-  project     Project            @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  id           String             @id @default(uuid())
+  projectId    String
+  name         String
+  slug         String
+  description  String?
+  type         ComponentType
+  lifecycle    ComponentLifecycle @default(experimental)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  project      Project            @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  repositories Repository[]
 
   @@unique([projectId, slug])
+}
+
+enum IntegrationProvider {
+  github
+}
+
+enum IntegrationStatus {
+  connected
+  disconnected
+  unauthorized
+}
+
+enum RepositoryVisibility {
+  public
+  private
+  internal
+}
+
+enum PipelineStatus {
+  success
+  failure
+  running
+  neutral
+}
+
+enum SyncStatus {
+  running
+  success
+  partial
+  failed
+}
+
+model Integration {
+  id           String              @id @default(uuid())
+  provider     IntegrationProvider @unique
+  username     String
+  avatarUrl    String?
+  status       IntegrationStatus
+  lastSyncAt   DateTime?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  repositories Repository[]
+  syncHistory  SyncHistory[]
+}
+
+model Repository {
+  id                  String               @id @default(uuid())
+  externalId          String
+  integrationId       String
+  projectId           String?
+  componentId         String?
+  name                String
+  fullName            String
+  description         String?
+  url                 String
+  defaultBranch       String
+  language            String?
+  visibility          RepositoryVisibility
+  stars               Int
+  forks               Int
+  openIssues          Int
+  openPullRequests    Int?
+  pipelineStatus      PipelineStatus?
+  latestCommitSha     String?
+  latestCommitMessage String?
+  latestCommitAuthor  String?
+  latestCommitUrl     String?
+  latestCommitAt      DateTime?
+  lastPushAt          DateTime?
+  lastSyncAt          DateTime?
+  createdAt           DateTime             @default(now())
+  updatedAt           DateTime             @updatedAt
+  integration         Integration          @relation(fields: [integrationId], references: [id], onDelete: Restrict)
+  project             Project?             @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  component           Component?           @relation(fields: [componentId], references: [id], onDelete: SetNull)
+
+  @@unique([integrationId, externalId])
+  @@index([projectId])
+  @@index([componentId])
+}
+
+model SyncHistory {
+  id               String      @id @default(uuid())
+  integrationId    String
+  status           SyncStatus
+  recordsProcessed Int         @default(0)
+  errorMessage     String?
+  startedAt        DateTime    @default(now())
+  finishedAt       DateTime?
+  integration      Integration @relation(fields: [integrationId], references: [id], onDelete: Cascade)
+
+  @@index([integrationId, startedAt])
 }

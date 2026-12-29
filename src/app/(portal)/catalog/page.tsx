@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ListSkeleton } from "@/modules/catalog/presentation/components/list-skeleton";
+import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 import { ProjectListView } from "@/modules/catalog/presentation/views/project-list-view";
 import { PageHeader } from "@/shared/components/common/page-header";
 import { Button } from "@/shared/components/ui/button";

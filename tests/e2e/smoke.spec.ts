@@ -4,7 +4,7 @@ test("root redirects to the overview", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL("/overview");
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.getByText("Conectado")).toBeVisible();
+  await expect(page.getByText("Conectado", { exact: true })).toBeVisible();
 });
 
 test("health endpoint reports a live database connection", async ({
@@ -27,5 +27,5 @@ test("overview checks the system again on demand", async ({ page }) => {
   );
   await page.getByRole("button", { name: "Verificar novamente" }).click();
   expect((await refreshed).ok()).toBe(true);
-  await expect(page.getByText("Conectado")).toBeVisible();
+  await expect(page.getByText("Conectado", { exact: true })).toBeVisible();
 });

@@ -9,6 +9,8 @@ const routes = [
   ["/documentation", "Documentação"],
   ["/environments", "Ambientes"],
   ["/settings", "Configurações"],
+  ["/settings/integrations", "Integrações"],
+  ["/settings/integrations/github", "GitHub"],
 ] as const;
 
 for (const colorScheme of ["light", "dark"] as const) {
@@ -28,7 +30,9 @@ for (const colorScheme of ["light", "dark"] as const) {
           heading,
         );
         if (path === "/overview") {
-          await expect(page.getByText("Conectado")).toBeVisible();
+          await expect(
+            page.getByText("Conectado", { exact: true }),
+          ).toBeVisible();
         }
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth,

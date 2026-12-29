@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { loadProject } from "@/modules/catalog/infrastructure/load-project";
-import { ListSkeleton } from "@/modules/catalog/presentation/components/list-skeleton";
+import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 import { ProjectForm } from "@/modules/catalog/presentation/components/project-form";
 import { PageHeader } from "@/shared/components/common/page-header";
 import { ResetOnNavigation } from "@/shared/components/common/reset-on-navigation";

@@ -66,6 +66,10 @@ Linhas de texto corrido têm no máximo 65 caracteres.
 | `Field`           | Rótulo, dica e erro ligados ao controle                   |
 | `FormDialog`      | Formulário curto sem sair da página                       |
 | `ConfirmDialog`   | Exclusão; explica o motivo quando está bloqueada          |
+| `DetailList`      | Pares de rótulo e valor                                   |
+| `IndicatorList`   | Números de destaque da visão geral                        |
+| `ExternalLink`    | Link para fora do Poke; avisa que abre em nova aba        |
+| `RepositoryTabs`  | Abas; a lista rola na horizontal em telas estreitas       |
 | `Pagination`      | Aparece só quando há mais de uma página                   |
 | `Skeleton`        | Carregamento, com as dimensões do conteúdo final          |
 | `Button`          | `default` para a ação principal; `outline` para as demais |
@@ -78,6 +82,7 @@ Linhas de texto corrido têm no máximo 65 caracteres.
 - **Erro:** mensagem sem detalhes internos e um botão para tentar de novo.
 - **Validação:** o erro aparece no campo e o foco vai para o primeiro inválido.
 - **Sucesso:** toast breve com o nome do registro. Erros nunca ficam só em toast.
+- **Integração sem conexão:** explica o motivo e leva à configuração, em vez de só oferecer nova tentativa.
 - **Módulo futuro:** marcado como "Em breve", sem controles que não funcionam.
 
 ## Movimento

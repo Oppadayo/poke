@@ -1,15 +1,10 @@
 import { z } from "zod";
+import { pageSchema, searchSchema } from "@/shared/schemas/pagination";
 import {
   componentLifecycles,
   componentTypes,
 } from "../../domain/entities/component";
-import {
-  descriptionSchema,
-  nameSchema,
-  pageSchema,
-  searchSchema,
-  slugSchema,
-} from "./shared";
+import { descriptionSchema, nameSchema, slugSchema } from "./shared";
 
 const typeSchema = z.enum(componentTypes, "invalid");
 const lifecycleSchema = z.enum(componentLifecycles, "invalid");

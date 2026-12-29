@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { getCatalog } from "@/modules/catalog/infrastructure/catalog";
 import { ProjectStatusIndicator } from "@/modules/catalog/presentation/components/indicators";
 import { EmptyState } from "@/shared/components/common/empty-state";
+import { IndicatorList } from "@/shared/components/common/indicator-list";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { messages } from "@/shared/i18n";
@@ -34,20 +35,11 @@ export function ProjectSummary({ summary }: { summary: CatalogSummary }) {
     [statuses.paused, summary.byStatus.paused],
     [statuses.archived, summary.byStatus.archived],
     [text.components, summary.componentCount],
-  ] as const;
+  ] satisfies [string, number][];
 
   return (
     <div className="space-y-8">
-      <dl className="flex flex-wrap gap-x-10 gap-y-4">
-        {indicators.map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums">
-              {value}
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <IndicatorList items={indicators} />
       <div>
         <h3 className="mb-2 text-xs text-muted-foreground">{text.recent}</h3>
         <ul>

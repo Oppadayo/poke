@@ -11,4 +11,6 @@
 - O E2E sobe o servidor na porta 3100 e recria `prisma/e2e.db` a cada execução. Os testes rodam em paralelo no mesmo banco: use nomes únicos.
 - Em páginas já visitadas, o Next mantém a tela anterior oculta. Use `getByRole`, que ignora elementos ocultos, em vez de `getByLabel`.
 - O E2E verifica todas as rotas com axe, nos dois temas, em 320 px e 1280 px. Inclua cada rota nova em `tests/e2e/shell.spec.ts`.
+- `tests/support/fake-github.mjs` simula a API do GitHub na integração e no E2E. Nenhum teste acessa o GitHub ou usa um token real.
+- Em `github.spec.ts` os testes rodam em ordem, porque compartilham a conexão.
 - Respostas controladas de serviços externos são aceitas em testes, nunca na aplicação.

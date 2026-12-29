@@ -13,7 +13,7 @@ import type { ComponentDto } from "../../application/dtos/catalog-dtos";
 import { useComponentManager } from "../view-models/use-component-manager";
 import { ComponentForm } from "./component-form";
 import { LifecycleIndicator } from "./indicators";
-import { ListSkeleton } from "./list-skeleton";
+import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 
 const text = messages.catalog;
 

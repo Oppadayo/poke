@@ -1,12 +1,7 @@
 import { z } from "zod";
+import { pageSchema, searchSchema } from "@/shared/schemas/pagination";
 import { projectStatuses } from "../../domain/entities/project";
-import {
-  descriptionSchema,
-  nameSchema,
-  pageSchema,
-  searchSchema,
-  slugSchema,
-} from "./shared";
+import { descriptionSchema, nameSchema, slugSchema } from "./shared";
 
 const statusSchema = z.enum(projectStatuses, "invalid");
 

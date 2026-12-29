@@ -8,7 +8,7 @@ import { Pagination } from "@/shared/components/common/pagination";
 import { Button } from "@/shared/components/ui/button";
 import { Input, Select } from "@/shared/components/ui/form-controls";
 import { messages } from "@/shared/i18n";
-import { ListSkeleton } from "../components/list-skeleton";
+import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 import { ProjectTable } from "../components/project-table";
 import { useProjectList } from "../view-models/use-project-list";
 

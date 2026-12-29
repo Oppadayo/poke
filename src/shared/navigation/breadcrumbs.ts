@@ -9,7 +9,17 @@ export interface Breadcrumb {
 const segmentLabels: Record<string, string> = {
   new: messages.catalog.newProject,
   edit: messages.catalog.editCrumb,
+  import: messages.repositories.import.title,
+  integrations: messages.integrations.title,
+  github: "GitHub",
 };
+
+const UUID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/;
+
+function getSegmentLabel(segment: string) {
+  if (UUID.test(segment)) return messages.shell.detailsCrumb;
+  return segmentLabels[segment] ?? segment;
+}
 
 /** Segments without a label, such as project slugs, are shown as they are. */
 export function getBreadcrumbs(pathname: string): Breadcrumb[] {
@@ -26,7 +36,7 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
     { href: active.href, label: messages.modules[active.id].name },
     ...segments.map((segment, index) => ({
       href: [active.href, ...segments.slice(0, index + 1)].join("/"),
-      label: segmentLabels[segment] ?? segment,
+      label: getSegmentLabel(segment),
     })),
   ];
 }

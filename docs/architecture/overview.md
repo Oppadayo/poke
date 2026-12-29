@@ -11,6 +11,10 @@ O Poke é um monólito modular ([ADR 0001](../adr/0001-modular-monolith.md)). Ca
 
 O [catálogo](../../src/modules/catalog/) é o módulo de referência: tem as quatro camadas e uma [raiz de composição](../../src/modules/catalog/infrastructure/catalog.ts) que liga os casos de uso ao Prisma. O fluxo de dados está no [ADR 0004](../adr/0004-catalog-data-flow.md) e os endpoints, na [referência da API](api.md).
 
+## Integrações externas
+
+`src/integrations/github` traduz a API do GitHub para o contrato [`GitProvider`](../../src/modules/integrations/domain/git-provider.ts). O módulo `integrations` cuida da conexão e escolhe o adapter; `repositories` importa, sincroniza e lê, sem conhecer o GitHub. As dependências seguem uma direção: `repositories` usa `integrations` e `catalog`, nunca o contrário. Detalhes no [ADR 0005](../adr/0005-github-integration.md).
+
 ## Health check
 
 `GET /api/health` segue a mesma direção de dependência:

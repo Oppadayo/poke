@@ -1,6 +1,6 @@
 # Sprint 3: Integração com GitHub
 
-Escopo detalhado, registrado em 2026-12-29. A execução depende da aprovação da Sprint 2.
+Escopo registrado em 2026-12-29 e implementado na mesma data.
 
 **Objetivo:** conectar o Poke aos repositórios do GitHub, importar projetos e reunir informações de desenvolvimento. Somente leitura: criar branches, abrir pull requests e executar pipelines ficam para versões futuras.
 
@@ -75,10 +75,12 @@ Escopo detalhado, registrado em 2026-12-29. A execução depende da aprovação 
 | GET    | `/api/repositories/[id]`                                                                                                 |
 | GET    | `/api/repositories/[id]/` seguido de `commits`, `branches`, `pull-requests`, `issues`, `actions`, `readme` ou `releases` |
 
-## A definir antes de começar
+## Definições
 
-- Onde guardar o token. O modelo não prevê um campo para ele.
-- O que acontece com os repositórios importados ao desconectar.
+- O token fica no `.env` do servidor. Desconectar mantém os repositórios importados. Veja o [ADR 0005](../adr/0005-github-integration.md).
+- `Repository` ganhou campos para pull requests abertas, último commit e pipeline.
+- Endpoints além da lista: `PATCH` e `DELETE /api/repositories/[id]`, para vincular e remover, e `/languages`.
+- "Últimos commits" mostra o mais recente de cada repositório.
 
 ## Critérios de aceite
 
