@@ -1,13 +1,17 @@
 import { foldText } from "@/shared/utils/text";
 
 const TITLE_LIMIT = 200;
+/** Imported lines can be huge, and the clean-up below backtracks. */
+const HEADING_LIMIT = 1_000;
 const SNIPPET_RADIUS = 70;
 
 /** First top-level heading, or the file name when there is none. */
 export function getMarkdownTitle(content: string, path: string): string {
   const withoutCode = content.replace(/^(```|~~~)[\s\S]*?^\1/gm, "");
   const heading = withoutCode
-    .match(/^#[ \t]+(.+?)[ \t]*#*$/m)?.[1]
+    .match(/^#[ \t]+(.*)$/m)?.[1]
+    .slice(0, HEADING_LIMIT)
+    .replace(/[ \t]#+[ \t]*$/, "")
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/<[^>]*>|[*`]/g, "")
     .trim();

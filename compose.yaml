@@ -1,0 +1,34 @@
+services:
+  # Applies migrations before the app starts. Also runs backups:
+  # docker compose run --rm tools npm run db:backup
+  tools:
+    build: { context: ., target: tools }
+    environment:
+      DATABASE_URL: file:/data/poke.db
+    volumes:
+      - data:/data
+      - ./backups:/app/backups
+
+  app:
+    build: { context: ., target: app }
+    depends_on:
+      tools: { condition: service_completed_successfully }
+    # Poke has no authentication: keep it on this machine only.
+    ports:
+      - "127.0.0.1:${POKE_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: file:/data/poke.db
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      HEALTH_CHECK_ALLOWED_HOSTS: ${HEALTH_CHECK_ALLOWED_HOSTS:-}
+    # Services on this machine are reached as host.docker.internal.
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - data:/data
+    init: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  data:

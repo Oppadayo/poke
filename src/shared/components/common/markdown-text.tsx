@@ -6,12 +6,25 @@ import { isValidElement } from "react";
 import { Diagram } from "./diagram";
 import { ExternalLink } from "./external-link";
 
-/** Paths starting with `/` are relative to the root of the repository. */
+const LINK_PROTOCOLS = ["http:", "https:", "mailto:"];
+
+/**
+ * Paths starting with `/` are relative to the root of the repository. The
+ * protocol is checked at the end: `/javascript:` only becomes one then.
+ */
 function resolveUrl(url: string, base: string | null) {
-  if (!base) return URL.canParse(url) ? url : "";
   const path = url.startsWith("//") ? url : url.replace(/^\/+/, "");
-  return URL.canParse(path, base) ? new URL(path, base).href : "";
+  if (!URL.canParse(path, base ?? undefined)) return "";
+  const { protocol, href } = new URL(path, base ?? undefined);
+  return LINK_PROTOCOLS.includes(protocol) ? href : "";
 }
+
+/**
+ * A line opening 100 quotes or lists, or a list item 100 columns deep. No real
+ * text does that, and rendering it takes seconds or overflows the stack.
+ */
+const EXTREME_NESTING =
+  /^(?:(?:[ \t]*(?:>|[*+-][ \t]|\d{1,9}[.)][ \t])){100}|[ \t]{100,}(?:[*+-]|\d{1,9}[.)])[ \t])/m;
 
 function getDiagramCode(children: React.ReactNode): string | undefined {
   if (!isValidElement<{ className?: string; children?: unknown }>(children)) {
@@ -38,6 +51,8 @@ export function MarkdownText({
   url = null,
   imageBaseUrl = null,
 }: MarkdownTextProps) {
+  if (EXTREME_NESTING.test(content)) return <pre tabIndex={0}>{content}</pre>;
+
   return (
     <div className="markdown">
       <Markdown
@@ -60,7 +75,9 @@ export function MarkdownText({
             const target = resolveUrl(src, imageBaseUrl ?? url);
             // The browser has no access to files of private repositories.
             const isRelative = !URL.canParse(src);
-            if (!target || (isRelative && !imageBaseUrl)) return alt;
+            if (isRelative && !imageBaseUrl) return alt;
+            // The Content Security Policy only allows HTTPS images.
+            if (!target.startsWith("https:")) return alt;
             // eslint-disable-next-line @next/next/no-img-element -- any host
             return <img src={target} alt={alt} loading="lazy" />;
           },

@@ -42,6 +42,8 @@ yarn-error.log*
 *.db-journal
 *.db-shm
 *.db-wal
+/backups/*
+!/backups/.gitkeep
 
 # generated code
 /src/generated

@@ -1,7 +1,7 @@
 # Progresso
 
 **Atualizado em:** 2026-12-30
-**Situação:** Sprint 5 em andamento.
+**Situação:** v0.1.0 aprovada; Sprint 5 concluída.
 
 ## Sprints
 
@@ -10,6 +10,7 @@
 - **Sprint 2, Software Catalog:** concluída e aprovada.
 - **Sprint 3, Integração GitHub:** concluída e aprovada. Verificada com um GitHub simulado e leituras públicas reais; falta conectar com um token real.
 - **Sprint 4, Documentação e ambientes:** concluída e aprovada.
+- **Sprint 5, Qualidade, segurança e entrega:** concluída e aprovada.
 
 ## Arquivos importantes
 
@@ -21,13 +22,15 @@
 - `src/modules/integrations/domain/git-provider.ts`: contrato dos provedores Git.
 - `src/integrations/github/`: adapter do GitHub.
 - `src/integrations/http-probe/`: verificação de endereços e proteção contra SSRF.
+- `src/core/database/backup.ts`: backup e restauração.
+- `Dockerfile` e `compose.yaml`: entrega; veja [Operação](operations.md).
 - `src/shared/navigation/modules.ts`: módulos do menu.
 - `src/shared/i18n/pt-BR.ts`: textos da interface.
 - `tests/e2e/serve.mjs`: sobe o E2E em um banco limpo.
 
 ## Decisões técnicas
 
-- ADRs [0001](../adr/0001-modular-monolith.md), [0002](../adr/0002-prisma-7-with-sqlite.md), [0003](../adr/0003-pinned-toolchain.md), [0004](../adr/0004-catalog-data-flow.md), [0005](../adr/0005-github-integration.md) e [0006](../adr/0006-documentation-and-health-checks.md).
+- ADRs [0001](../adr/0001-modular-monolith.md), [0002](../adr/0002-prisma-7-with-sqlite.md), [0003](../adr/0003-pinned-toolchain.md), [0004](../adr/0004-catalog-data-flow.md), [0005](../adr/0005-github-integration.md), [0006](../adr/0006-documentation-and-health-checks.md) e [0007](../adr/0007-delivery-and-backup.md).
 - Preferências no `localStorage`, aplicadas por script no `<head>` antes da primeira pintura.
 - Menu lateral próprio em vez do `sidebar` do Shadcn.
 - Projeto com componentes não pode ser excluído. O slug do componente é único no projeto.
@@ -37,7 +40,11 @@
 
 - Avisos de peer dependency do ESLint 10 na instalação (ADR 0003).
 - O Vitest avisa que o Vite mudará a forma de carregar a configuração em uma versão futura. Sem efeito hoje.
-- `npm audit` aponta vulnerabilidades altas em `effect` e `mysql2`, dependências da CLI do Prisma 7.10.1. O Poke não usa MySQL. A correção sugerida rebaixa o Prisma para a versão 6, então não foi aplicada. Verifique a cada atualização do Prisma 7.
+- `effect` e `mysql2`, dependências da CLI do Prisma 7.10.1, têm versões vulneráveis fixadas por ela. O `package.json` as substitui em `overrides`; remova quando o Prisma se atualizar.
+- `node:sqlite`, usado no backup, é experimental no Node 24 e exibe um aviso.
+- A Content Security Policy permite scripts inline, exigidos pelo Next.js com `cacheComponents` (ADR 0007).
+- Backups são manuais e não são apagados automaticamente.
+- Imagens de documentos sem HTTPS aparecem só como texto alternativo. As demais são carregadas do site de origem, que vê o IP de quem abre o documento.
 - `npx shadcn add` para e espera confirmação quando um componente depende do `button`, que foi alterado. Responda "não" para não sobrescrevê-lo.
 - Um projeto ou repositório inexistente mostra a mensagem certa, mas com status HTTP 200, porque a página já começou a ser enviada.
 - A pesquisa na descrição diferencia acentos; no nome, não.
@@ -51,4 +58,4 @@
 ## Próximas ações
 
 1. Conectar com um token real, conforme [Conectar o GitHub](github.md).
-2. Concluir a Sprint 5 e validar a v0.1.0.
+2. Com autorização, planejar a 0.2.0.

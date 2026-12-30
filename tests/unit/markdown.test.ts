@@ -10,11 +10,21 @@ describe("getMarkdownTitle", () => {
     ["# Guia **rápido** #\n\nTexto", "Guia rápido"],
     ["Texto\n\n# [Poke](https://x.dev) `v1`", "Poke v1"],
     ["```sh\n# comentário\n```\n\n# Título", "Título"],
+    ["# C#", "C#"],
     ["## Só seção", "guide.md"],
     ["", "guide.md"],
   ])("reads %j", (content, title) => {
     expect(getMarkdownTitle(content, "docs/guide.md")).toBe(title);
   });
+
+  it.each([" ", "[", "<", "#"])(
+    "reads a long line of %j without blocking the server",
+    (character) => {
+      const start = performance.now();
+      getMarkdownTitle(`# a${character.repeat(12_000)}b`, "guide.md");
+      expect(performance.now() - start).toBeLessThan(200);
+    },
+  );
 });
 
 describe("getSnippet", () => {

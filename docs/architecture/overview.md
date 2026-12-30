@@ -36,4 +36,8 @@ Responde 200 quando o banco está acessível e 503 quando não está. O erro vai
 
 ## Configuração
 
-As variáveis de ambiente são validadas em [`env.ts`](../../src/core/config/env.ts), usado pela aplicação e pela CLI do Prisma.
+As variáveis de ambiente são validadas em [`env.ts`](../../src/core/config/env.ts), usado pela aplicação, pela CLI do Prisma e pelos scripts de backup. Um valor inválido impede o Poke de iniciar.
+
+## Entrega
+
+A imagem Docker, o volume do banco e o backup estão no [ADR 0007](../adr/0007-delivery-and-backup.md) e no guia de [operação](../development/operations.md). `next.config.ts` define os cabeçalhos de segurança.

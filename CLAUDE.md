@@ -41,6 +41,6 @@ Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de come�
 
 ## Segurança
 
-- Credenciais só no servidor e só em `.env`. Nunca em logs, respostas ou código.
-- `src/proxy.ts` recusa hosts não locais. Não o remova enquanto não houver autenticação.
-- Não há autenticação: o servidor escuta apenas em `localhost`. Não altere isso antes de implementar controle de acesso.
+- Credenciais só no servidor e só em `.env`. Nunca em logs, respostas ou código. No servidor, registre erros com `logError`, que remove o token.
+- `src/proxy.ts` recusa hosts não locais e chamadas de outros sites à API. Não o remova enquanto não houver autenticação.
+- Não há autenticação: o servidor escuta apenas em `localhost`, e o Compose publica só em `127.0.0.1`. Não altere isso antes de implementar controle de acesso.

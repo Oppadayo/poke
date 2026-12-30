@@ -4,6 +4,7 @@ import {
   type AppErrorCode,
   type FieldErrors,
 } from "@/core/errors/app-error";
+import { logError } from "@/core/logging/logger";
 
 const statusByCode: Record<AppErrorCode, number> = {
   validation_error: 400,
@@ -41,7 +42,7 @@ export async function handleRoute(
       const { code, fields, retryAt } = error;
       return errorResponse(statusByCode[code], { code, fields, retryAt });
     }
-    console.error("Unhandled API error", error);
+    logError("Unhandled API error", error);
     return errorResponse(500, { code: "internal_error" });
   }
 }

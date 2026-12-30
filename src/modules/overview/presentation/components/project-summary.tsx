@@ -3,6 +3,7 @@ import type { getCatalog } from "@/modules/catalog/infrastructure/catalog";
 import { ProjectStatusIndicator } from "@/modules/catalog/presentation/components/indicators";
 import { EmptyState } from "@/shared/components/common/empty-state";
 import { IndicatorList } from "@/shared/components/common/indicator-list";
+import { RecordLink } from "@/shared/components/common/record-link";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { messages } from "@/shared/i18n";
@@ -48,12 +49,9 @@ export function ProjectSummary({ summary }: { summary: CatalogSummary }) {
               key={project.id}
               className="flex items-center justify-between gap-4 border-t py-3"
             >
-              <Link
-                href={`/catalog/${project.slug}`}
-                className="min-w-0 truncate font-medium underline decoration-input underline-offset-4 hover:decoration-foreground"
-              >
+              <RecordLink href={`/catalog/${project.slug}`}>
                 {project.name}
-              </Link>
+              </RecordLink>
               <span className="flex shrink-0 items-center gap-6">
                 <span className="hidden text-muted-foreground sm:inline">
                   {componentCount(project.componentCount)}

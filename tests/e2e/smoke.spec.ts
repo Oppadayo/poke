@@ -29,3 +29,22 @@ test("overview checks the system again on demand", async ({ page }) => {
   expect((await refreshed).ok()).toBe(true);
   await expect(page.getByText("Conectado", { exact: true })).toBeVisible();
 });
+
+test("responses protect against framing, sniffing and other sites", async ({
+  request,
+}) => {
+  const page = await request.get("/overview");
+  const headers = page.headers();
+  expect(headers["content-security-policy"]).toContain(
+    "frame-ancestors 'none'",
+  );
+  expect(headers["content-security-policy"]).not.toContain("unsafe-eval");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("no-referrer");
+  expect(headers["x-powered-by"]).toBeUndefined();
+
+  const fromOtherSite = await request.get("/api/projects", {
+    headers: { "Sec-Fetch-Site": "cross-site" },
+  });
+  expect(fromOtherSite.status()).toBe(403);
+});

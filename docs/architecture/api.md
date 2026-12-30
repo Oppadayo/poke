@@ -113,4 +113,4 @@ Uma página além do fim devolve a última existente. A pesquisa ignora maiúscu
 
 A API devolve códigos e a interface os traduz. A exigência de `application/json` obriga o navegador a pedir permissão antes de gravar a partir de outro site, o que protege a API local.
 
-Requisições com um `Host` que não seja local recebem 403, para que outro site não leia a API por DNS rebinding.
+Requisições com um `Host` que não seja local recebem 403, para que outro site não leia a API por DNS rebinding. Em `/api`, requisições que o navegador marca como vindas de outro site (`Sec-Fetch-Site`) também recebem 403.

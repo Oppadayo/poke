@@ -1,5 +1,5 @@
 import { useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const SEARCH_DELAY = 250;
 
@@ -25,7 +25,7 @@ export function useUrlFilters() {
   const [committedSearch, setCommittedSearch] = useState(q);
   const [previousQ, setPreviousQ] = useState(q);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  const pendingSearch = useRef<string>(undefined);
 
   // Follow the URL when something else changes it, but not our own typing.
   if (q !== previousQ) {
@@ -33,10 +33,32 @@ export function useUrlFilters() {
     if (q !== committedSearch) setSearch(q);
   }
 
-  function commitSearch(value: string) {
+  const cancelSearch = useCallback(() => {
+    clearTimeout(timer.current);
+    pendingSearch.current = undefined;
+  }, []);
+
+  const commitSearch = useCallback(() => {
+    const value = pendingSearch.current;
+    if (value === undefined) return;
+    cancelSearch();
     setCommittedSearch(value);
     updateUrl({ q: value });
-  }
+  }, [cancelSearch]);
+
+  // Saving the search after a link was followed would cancel the navigation.
+  useEffect(() => {
+    function onClick({ target }: MouseEvent) {
+      if (target instanceof Element && target.closest("a[href]")) {
+        commitSearch();
+      }
+    }
+    document.addEventListener("click", onClick, true);
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      cancelSearch();
+    };
+  }, [cancelSearch, commitSearch]);
 
   return {
     params,
@@ -46,12 +68,13 @@ export function useUrlFilters() {
     changeSearch(value: string) {
       setSearch(value);
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => commitSearch(value), SEARCH_DELAY);
+      pendingSearch.current = value;
+      timer.current = setTimeout(commitSearch, SEARCH_DELAY);
     },
     /** Changing any filter goes back to the first page. */
     change: (name: string, value: string) => updateUrl({ [name]: value }),
     clear(...names: string[]) {
-      clearTimeout(timer.current);
+      cancelSearch();
       setSearch("");
       setCommittedSearch("");
       updateUrl(Object.fromEntries(["q", ...names].map((name) => [name, ""])));

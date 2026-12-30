@@ -62,7 +62,10 @@ function requestStatus(url: URL, isTrusted: boolean, timeout: number) {
         response.on("error", () => {});
         response.destroy();
       },
-    ).on("error", reject);
+    )
+      .on("error", reject)
+      // A protocol switch closes the request without a response or an error.
+      .on("close", () => reject(new Error("closed")));
   });
 }
 

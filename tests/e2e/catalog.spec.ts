@@ -1,10 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
-import {
-  expect,
-  test,
-  type APIRequestContext,
-  type Page,
-} from "@playwright/test";
+import { expect, test, type APIRequestContext } from "@playwright/test";
+import { collectErrors, expectAccessible } from "../support/page-checks";
 
 async function createProject(request: APIRequestContext, name: string) {
   const response = await request.post("/api/projects", { data: { name } });
@@ -12,19 +7,10 @@ async function createProject(request: APIRequestContext, name: string) {
   return response.json();
 }
 
-async function expectAccessible(page: Page) {
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(violations).toEqual([]);
-}
-
 test("manages a project and its components from start to finish", async ({
   page,
 }) => {
-  const errors: string[] = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (error) => errors.push(error.message));
+  const errors = collectErrors(page);
 
   await page.goto("/catalog/new");
   await page.getByRole("button", { name: "Cadastrar projeto" }).click();
@@ -238,3 +224,31 @@ for (const colorScheme of ["light", "dark"] as const) {
     await expectAccessible(page);
   });
 }
+
+test("a long project name fits the overview at 320px", async ({
+  page,
+  request,
+}) => {
+  // The longest name accepted.
+  const name = "Portal com um nome bem comprido ".padEnd(80, "x");
+  await createProject(request, name);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto("/overview");
+  await expect(page.getByRole("link", { name })).toBeVisible();
+  await expectAccessible(page);
+});
+
+test("opens a project clicked before the search is applied", async ({
+  page,
+  request,
+}) => {
+  const { slug } = await createProject(request, "Clique rápido");
+  await page.goto(`/catalog?q=${slug}`);
+  const link = page.getByRole("link", { name: "Clique rápido" });
+  await expect(link).toBeVisible();
+  await page.getByRole("searchbox", { name: "Pesquisar" }).fill("clique");
+  await link.click();
+  await expect(page).toHaveURL(`/catalog/${slug}`);
+  await page.goBack();
+  await expect(page).toHaveURL("/catalog?q=clique");
+});

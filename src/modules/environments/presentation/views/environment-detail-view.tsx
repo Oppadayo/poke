@@ -8,6 +8,7 @@ import { DateText } from "@/shared/components/common/date-text";
 import { DetailList } from "@/shared/components/common/detail-list";
 import { ExternalLink } from "@/shared/components/common/external-link";
 import { PageHeader } from "@/shared/components/common/page-header";
+import { RecordLink } from "@/shared/components/common/record-link";
 import { Section } from "@/shared/components/common/section";
 import { Button } from "@/shared/components/ui/button";
 import { messages } from "@/shared/i18n";
@@ -38,13 +39,13 @@ export function EnvironmentDetailView({
   const details: [string, React.ReactNode][] = [
     [
       messages.catalog.project,
-      <Link
+      <RecordLink
         key="p"
         href={`/catalog/${project.slug}`}
-        className="underline decoration-input underline-offset-4 hover:decoration-foreground"
+        className="font-normal"
       >
         {project.name}
-      </Link>,
+      </RecordLink>,
     ],
     [text.fields.component, component.name],
     [text.fields.kind, text.kinds[environment.kind]],

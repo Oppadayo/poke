@@ -3,6 +3,7 @@ import { DetailList } from "@/shared/components/common/detail-list";
 import { ExternalLink } from "@/shared/components/common/external-link";
 import { MarkdownText } from "@/shared/components/common/markdown-text";
 import { PageHeader } from "@/shared/components/common/page-header";
+import { RecordLink } from "@/shared/components/common/record-link";
 import { Section } from "@/shared/components/common/section";
 import { messages } from "@/shared/i18n";
 import type { DocumentationDto } from "../../application/documentation-dtos";
@@ -18,7 +19,16 @@ export function DocumentationDetailView({
 }) {
   const { id, title, project, component, repository, sourceUrl } = document;
   const details: [string, React.ReactNode][] = [
-    [messages.catalog.project, project.name],
+    [
+      messages.catalog.project,
+      <RecordLink
+        key="p"
+        href={`/catalog/${project.slug}`}
+        className="font-normal"
+      >
+        {project.name}
+      </RecordLink>,
+    ],
     [messages.catalog.component, component?.name ?? text.wholeProject],
     [
       text.fields.source,

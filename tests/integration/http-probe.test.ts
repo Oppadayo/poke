@@ -12,6 +12,11 @@ beforeAll(async () => {
   server = createServer((request, response) => {
     requests.push(request.url ?? "");
     if (request.url === "/slow") return;
+    if (request.url === "/upgrade") {
+      return request.socket.end(
+        "HTTP/1.1 101 Switching Protocols\r\nConnection: Upgrade\r\nUpgrade: x\r\n\r\n",
+      );
+    }
     if (request.url === "/redirect") {
       response.writeHead(302, { Location: "/target" });
       return response.end();
@@ -133,5 +138,13 @@ describe("probe", () => {
       errorCode: "timeout",
     });
     expect((await probe(`http://127.0.0.1:${port}/endless`)).status).toBe("up");
+  });
+
+  it("ends when the server switches to another protocol", async () => {
+    const probe = createHttpProbe({ allowedHosts: ["127.0.0.1"] });
+    expect(await probe(`http://127.0.0.1:${port}/upgrade`)).toMatchObject({
+      status: "down",
+      errorCode: "connection_error",
+    });
   });
 });
