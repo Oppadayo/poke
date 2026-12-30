@@ -2,7 +2,7 @@
 
 Portal pessoal de desenvolvimento para centralizar projetos, repositórios, documentação e ambientes.
 
-**Estado atual:** catálogo de projetos e componentes, integração de leitura com o GitHub e visão geral (Sprint 3). Veja o [roadmap](docs/product/roadmap.md).
+**Estado atual:** catálogo de projetos e componentes, integração de leitura com o GitHub, documentação, ambientes e pesquisa global (Sprint 4). Veja o [roadmap](docs/product/roadmap.md).
 
 ## Requisitos
 
@@ -29,6 +29,10 @@ O `db:deploy` cria o arquivo SQLite e aplica as migrations. Execute-o também de
 ## GitHub
 
 A integração é opcional. Crie um token de leitura, defina `GITHUB_TOKEN` no `.env` e conecte em **Configurações > Integrações**. O passo a passo está em [Conectar o GitHub](docs/development/github.md).
+
+## Ambientes locais
+
+Por segurança, as verificações recusam endereços locais e privados. Para liberar um serviço seu, inclua o host em `HEALTH_CHECK_ALLOWED_HOSTS`, no `.env`, e reinicie. Exemplo: `localhost:4000`.
 
 ## Comandos
 

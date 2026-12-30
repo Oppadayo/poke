@@ -8,7 +8,9 @@ import { hasStatus, translateGitHubError } from "./github.errors";
 import {
   summarizeRuns,
   toBranch,
+  isImportableMarkdown,
   toCommit,
+  toDocument,
   toIssue,
   toLanguages,
   toPipelineRun,
@@ -162,18 +164,51 @@ export function createGitHubProvider(
           const { data } = await client.repos.getReadme(
             parseFullName(fullName),
           );
-          const { download_url: imageUrl } = data;
-          return {
-            content: Buffer.from(data.content, "base64").toString("utf8"),
-            url: data.html_url ?? "",
-            // Private files come with a temporary token in the query string.
-            imageBaseUrl:
-              imageUrl && !new URL(imageUrl).search ? imageUrl : null,
-          };
+          return toDocument(data);
         } catch (error) {
           if (hasStatus(error, 404)) return null;
           throw error;
         }
+      }),
+
+    listMarkdownFiles: (fullName) =>
+      call(async () => {
+        try {
+          const { data } = await client.git.getTree({
+            ...parseFullName(fullName),
+            tree_sha: "HEAD",
+            recursive: "true",
+          });
+          return {
+            items: data.tree.flatMap(({ type, path, size = 0 }) =>
+              type === "blob" && isImportableMarkdown(path, size)
+                ? { path, size }
+                : [],
+            ),
+            isTruncated: data.truncated,
+          };
+        } catch (error) {
+          if (hasStatus(error, EMPTY_REPOSITORY)) {
+            return { items: [], isTruncated: false };
+          }
+          throw error;
+        }
+      }),
+
+    getMarkdownFile: (fullName, path) =>
+      call(async () => {
+        const { data } = await client.repos.getContent({
+          ...parseFullName(fullName),
+          path,
+        });
+        if (
+          Array.isArray(data) ||
+          data.type !== "file" ||
+          !isImportableMarkdown(data.path, data.size)
+        ) {
+          throw new AppError("provider_not_found");
+        }
+        return toDocument(data);
       }),
 
     listCommits: (fullName, page) =>

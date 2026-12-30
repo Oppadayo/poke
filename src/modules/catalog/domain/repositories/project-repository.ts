@@ -13,7 +13,7 @@ export interface ProjectFilter extends PageRequest {
 
 /**
  * Writes throw `AppError`: `conflict` for a duplicate slug, `not_found` for an
- * unknown id and `project_has_components` when deletion is blocked.
+ * unknown id and `project_has_*` when deletion is blocked.
  */
 export interface ProjectRepository {
   list(filter: ProjectFilter): Promise<Page<Project>>;

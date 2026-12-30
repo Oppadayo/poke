@@ -7,7 +7,7 @@ import type {
   RemotePage,
   RemotePipelineRun,
   RemotePullRequest,
-  RemoteReadme,
+  RemoteDocument,
   RemoteRelease,
   RemoteTag,
   RepositoryVisibility,
@@ -30,6 +30,7 @@ export interface RepositoryListParams {
   language?: string;
   projectId?: string;
   page: number;
+  pageSize?: number;
 }
 
 export type ImportRequest = Pick<
@@ -71,7 +72,7 @@ export const repositoriesApi = {
   languages: (id: string) =>
     apiRequest<RemoteLanguage[]>(`${BASE}/${id}/languages`),
   readme: (id: string) =>
-    apiRequest<RemoteReadme | null>(`${BASE}/${id}/readme`),
+    apiRequest<RemoteDocument | null>(`${BASE}/${id}/readme`),
   activity<K extends ActivityKind>(
     id: string,
     kind: K,

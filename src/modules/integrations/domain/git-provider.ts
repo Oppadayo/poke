@@ -92,7 +92,12 @@ export interface RemoteTag {
   sha: string;
 }
 
-export interface RemoteReadme {
+export interface RemoteMarkdownFile {
+  path: string;
+  size: number;
+}
+
+export interface RemoteDocument {
   content: string;
   url: string;
   /** Base for relative images; `null` when they are not publicly readable. */
@@ -120,7 +125,12 @@ export interface GitProvider {
   listRepositories(): Promise<RemoteRepository[]>;
   getSnapshot(fullName: string): Promise<RepositorySnapshot>;
   listLanguages(fullName: string): Promise<RemoteLanguage[]>;
-  getReadme(fullName: string): Promise<RemoteReadme | null>;
+  getReadme(fullName: string): Promise<RemoteDocument | null>;
+  /** Markdown files of the default branch. Very large trees come truncated. */
+  listMarkdownFiles(
+    fullName: string,
+  ): Promise<{ items: RemoteMarkdownFile[]; isTruncated: boolean }>;
+  getMarkdownFile(fullName: string, path: string): Promise<RemoteDocument>;
   listCommits(
     fullName: string,
     page: number,

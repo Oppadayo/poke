@@ -1,24 +1,28 @@
 import { messages } from "@/shared/i18n";
-import { findActiveModule } from "./modules";
+import { findActiveModule, type ModuleId } from "./modules";
 
 export interface Breadcrumb {
   href: string;
   label: string;
 }
 
-const segmentLabels: Record<string, string> = {
-  new: messages.catalog.newProject,
-  edit: messages.catalog.editCrumb,
-  import: messages.repositories.import.title,
-  integrations: messages.integrations.title,
-  github: "GitHub",
+const moduleLabels: Partial<Record<ModuleId, Record<string, string>>> = {
+  catalog: { new: messages.catalog.newProject },
+  repositories: { import: messages.repositories.import.title },
+  documentation: {
+    new: messages.documentation.create,
+    import: messages.documentation.import.title,
+  },
+  environments: { new: messages.environments.create },
+  settings: { integrations: messages.integrations.title, github: "GitHub" },
 };
 
 const UUID = /^[\da-f]{8}(-[\da-f]{4}){3}-[\da-f]{12}$/;
 
-function getSegmentLabel(segment: string) {
+function getSegmentLabel(moduleId: ModuleId, segment: string) {
   if (UUID.test(segment)) return messages.shell.detailsCrumb;
-  return segmentLabels[segment] ?? segment;
+  if (segment === "edit") return messages.actions.edit;
+  return moduleLabels[moduleId]?.[segment] ?? segment;
 }
 
 /** Segments without a label, such as project slugs, are shown as they are. */
@@ -36,7 +40,7 @@ export function getBreadcrumbs(pathname: string): Breadcrumb[] {
     { href: active.href, label: messages.modules[active.id].name },
     ...segments.map((segment, index) => ({
       href: [active.href, ...segments.slice(0, index + 1)].join("/"),
-      label: getSegmentLabel(segment),
+      label: getSegmentLabel(active.id, segment),
     })),
   ];
 }

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { getErrorMessage } from "@/shared/api/api-client";
 import { messages } from "@/shared/i18n";
-import { clampPage } from "@/shared/types/page";
+import { useSelection } from "@/shared/hooks/use-selection";
 import type { ImportResultDto } from "../../application/dtos/repository-dtos";
 import {
   IMPORT_LIMIT,
@@ -16,39 +16,37 @@ import {
 
 export type DestinationType = ImportRepositoriesInput["destination"]["type"];
 
-const PAGE_SIZE = 20;
-
 /** The provider returns the complete list, so filtering happens here. */
 export function useImport() {
   const router = useRouter();
   const query = useAvailableRepositories();
   const mutation = useImportRepositories();
-  const [filter, setFilter] = useState({ q: "", visibility: "", page: 1 });
-  const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
+  const [filter, setFilter] = useState({ q: "", visibility: "" });
   const [destination, setDestination] = useState<DestinationType>("none");
   const [projectId, setProjectId] = useState("");
   const [projectError, setProjectError] = useState<string>();
   const [issues, setIssues] = useState<ImportResultDto[]>([]);
 
   const q = filter.q.trim().toLowerCase();
-  const matches = (query.data?.items ?? []).filter(
-    (item) =>
-      (!filter.visibility || item.visibility === filter.visibility) &&
-      `${item.fullName} ${item.description ?? ""}`.toLowerCase().includes(q),
-  );
-  const range = { page: filter.page, pageSize: PAGE_SIZE };
-  const page = clampPage(range, matches.length);
-  const items = matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const selectable = items.filter((item) => !item.isImported);
-
-  function toggle(fullNames: string[], isSelected: boolean) {
-    const next = new Set(selected);
-    for (const name of fullNames) {
-      if (isSelected) next.add(name);
-      else next.delete(name);
-    }
-    setSelected(next);
-  }
+  const items = (query.data?.items ?? [])
+    .filter(
+      (item) =>
+        (!filter.visibility || item.visibility === filter.visibility) &&
+        `${item.fullName} ${item.description ?? ""}`.toLowerCase().includes(q),
+    )
+    .map((item) => ({
+      id: item.fullName,
+      label: item.fullName,
+      detail: [
+        messages.repositories.visibilities[item.visibility],
+        item.language,
+        item.description,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+      isDisabled: item.isImported,
+    }));
+  const selection = useSelection(items);
 
   function submit() {
     if (destination === "project" && !projectId) {
@@ -58,7 +56,7 @@ export function useImport() {
     setIssues([]);
     mutation.mutate(
       {
-        fullNames: [...selected],
+        fullNames: [...selection.selected],
         destination:
           destination === "project"
             ? { type: destination, projectId }
@@ -75,7 +73,7 @@ export function useImport() {
           if (imported.length > 0) {
             toast.success(messages.repositories.import.done(imported.length));
           }
-          setSelected(new Set());
+          selection.clear();
           setIssues(pending);
           if (pending.length === 0) router.push("/repositories");
           router.refresh();
@@ -87,21 +85,12 @@ export function useImport() {
   return {
     query,
     filter,
-    changeFilter: (changes: Partial<typeof filter>) =>
-      setFilter({ ...filter, page: 1, ...changes }),
-    list: { items, page, pageSize: PAGE_SIZE, total: matches.length },
-    selected,
-    toggle,
-    isPageSelected:
-      selectable.length > 0 &&
-      selectable.every((item) => selected.has(item.fullName)),
-    togglePage: (isSelected: boolean) =>
-      toggle(
-        selectable.map((item) => item.fullName),
-        isSelected,
-      ),
-    hasSelectable: selectable.length > 0,
-    isOverLimit: selected.size > IMPORT_LIMIT,
+    changeFilter(changes: Partial<typeof filter>) {
+      setFilter({ ...filter, ...changes });
+      selection.setPage(1);
+    },
+    selection,
+    isOverLimit: selection.selected.size > IMPORT_LIMIT,
     destination,
     setDestination,
     projectId,

@@ -15,7 +15,15 @@ O [catálogo](../../src/modules/catalog/) é o módulo de referência: tem as qu
 
 `src/integrations/github` traduz a API do GitHub para o contrato [`GitProvider`](../../src/modules/integrations/domain/git-provider.ts). O módulo `integrations` cuida da conexão e escolhe o adapter; `repositories` importa, sincroniza e lê, sem conhecer o GitHub. As dependências seguem uma direção: `repositories` usa `integrations` e `catalog`, nunca o contrário. Detalhes no [ADR 0005](../adr/0005-github-integration.md).
 
-## Health check
+`src/integrations/http-probe` consulta os endereços dos ambientes e implementa o contrato `HealthProbe`. A proteção contra SSRF fica nele ([ADR 0006](../adr/0006-documentation-and-health-checks.md)).
+
+## Documentação, ambientes e pesquisa
+
+- `documentation` usa `catalog` para validar o vínculo e `repositories` para ler arquivos.
+- `environments` usa `catalog` e recebe a verificação por injeção.
+- `search` só consulta os outros módulos. Cada um pesquisa os próprios dados.
+
+## Health check do Poke
 
 `GET /api/health` segue a mesma direção de dependência:
 

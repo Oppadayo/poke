@@ -14,14 +14,13 @@ export const ptBR = {
     expandMenu: "Expandir menu",
     toggleTheme: "Alternar tema",
     notifications: "Notificações",
-    planned: "Em breve",
-    available: "Disponível",
     detailsCrumb: "Detalhes",
   },
   modules: {
     overview: {
       name: "Visão geral",
-      description: "Projetos, repositórios, sistema e módulos do Poke.",
+      description:
+        "Projetos, ambientes, repositórios, sistema e módulos do Poke.",
     },
     catalog: {
       name: "Catálogo",
@@ -33,11 +32,11 @@ export const ptBR = {
     },
     documentation: {
       name: "Documentação",
-      description: "READMEs e documentos técnicos de cada projeto.",
+      description: "READMEs, guias e documentos técnicos de cada projeto.",
     },
     environments: {
       name: "Ambientes",
-      description: "Endereços e disponibilidade de cada ambiente.",
+      description: "Endereços e disponibilidade de cada componente publicado.",
     },
     settings: {
       name: "Configurações",
@@ -68,18 +67,20 @@ export const ptBR = {
       refreshing: "Verificando",
       loading: "Verificando o banco de dados",
     },
-    modules: {
-      title: "Módulos",
-      module: "Módulo",
-      purpose: "Conteúdo",
-      status: "Situação",
-    },
   },
   catalog: {
+    project: "Projeto",
+    component: "Componente",
+    link: {
+      noProject: "Sem projeto",
+      noComponent: "Sem componente",
+      chooseProject: "Escolha um projeto",
+      chooseComponent: "Escolha um componente",
+      projectWithoutComponents: "Este projeto ainda não tem componentes.",
+    },
     newProject: "Novo projeto",
     createProject: "Cadastrar projeto",
     editProject: "Editar projeto",
-    editCrumb: "Editar",
     search: "Pesquisar",
     searchPlaceholder: "Nome, descrição ou identificador",
     allStatuses: "Todas",
@@ -169,6 +170,7 @@ export const ptBR = {
     previous: "Anterior",
     next: "Próxima",
     pagination: "Paginação",
+    selectPage: "Selecionar os desta página",
     opensInNewTab: "(abre em nova aba)",
     page: (page: number) => `Página ${page}`,
     pageOf: (page: number, pages: number) => `Página ${page} de ${pages}`,
@@ -176,6 +178,10 @@ export const ptBR = {
   errors: {
     fields: {
       required: "Preencha este campo.",
+      invalid_url:
+        "Use um endereço completo, com http:// ou https:// e sem usuário ou senha.",
+      duplicate_name:
+        "Este componente já tem um ambiente com este nome. Escolha outro.",
       too_long: "O texto passou do tamanho permitido.",
       invalid_slug: "Use letras minúsculas sem acento, números e hífens.",
       reserved: "Este identificador é usado pelo sistema. Escolha outro.",
@@ -187,6 +193,10 @@ export const ptBR = {
       not_found: "Este registro não existe mais. Recarregue a página.",
       project_has_components:
         "Este projeto ainda tem componentes. Exclua os componentes primeiro.",
+      project_has_documentation:
+        "Este projeto ainda tem documentos. Exclua-os ou mova-os para outro projeto primeiro.",
+      component_has_environments:
+        "Este componente ainda tem ambientes. Exclua os ambientes primeiro.",
       network_error:
         "Sem resposta do servidor. Verifique se o Poke está em execução.",
       integration_not_configured:
@@ -336,7 +346,6 @@ export const ptBR = {
             : `Importar ${total} repositórios`,
       importing: "Importando",
       select: "Repositórios disponíveis",
-      selectPage: "Selecionar os desta página",
       imported: "Importado",
       limit: (total: number) => `Selecione até ${total} por vez.`,
       emptyTitle: "O token não alcança nenhum repositório",
@@ -348,7 +357,6 @@ export const ptBR = {
         new_projects: "Criar um projeto para cada repositório",
         project: "Vincular a um projeto existente",
       },
-      chooseProject: "Escolha um projeto",
       done: (total: number) =>
         total === 1
           ? "1 repositório importado"
@@ -400,8 +408,6 @@ export const ptBR = {
     },
     link: {
       title: "Vínculo com o catálogo",
-      noProject: "Sem projeto",
-      noComponent: "Sem componente",
       saved: "Vínculo salvo",
     },
     remove: {
@@ -434,6 +440,197 @@ export const ptBR = {
         "O GitHub recusou o token. Os dados abaixo são da última sincronização.",
     },
   },
+  documentation: {
+    create: "Novo documento",
+    save: "Criar documento",
+    edit: "Editar documento",
+    editLink: "Editar vínculo",
+    diagram: "Diagrama",
+    diagramSource: "Ver o código do diagrama",
+    search: "Pesquisar",
+    searchPlaceholder: "Título ou texto",
+    project: "Projeto",
+    allProjects: "Todos",
+    clearFilters: "Limpar filtros",
+    results: (total: number) =>
+      total === 1 ? "1 documento" : `${total} documentos`,
+    emptyTitle: "Nenhum documento",
+    emptyDescription:
+      "Importe arquivos Markdown dos repositórios ou escreva um documento aqui.",
+    noResultsTitle: "Nenhum documento encontrado",
+    noResultsDescription: "Mude a pesquisa ou limpe os filtros.",
+    notFoundTitle: "Documento não encontrado",
+    notFoundDescription: "Ele pode ter sido excluído do Poke.",
+    backToList: "Ir para a documentação",
+    fields: {
+      title: "Título",
+      content: "Texto em Markdown",
+      link: "Vínculo",
+      source: "Origem",
+      updatedAt: "Atualizado em",
+      importedAt: "Lido do repositório em",
+    },
+    wholeProject: "Projeto inteiro",
+    writtenHere: "Escrito no Poke",
+    projectSection: {
+      title: "Documentação",
+      empty: "Nenhum documento neste projeto.",
+    },
+    preview: "Prévia",
+    showPreview: "Ver prévia",
+    hidePreview: "Ocultar prévia",
+    emptyPreview: "Nada para mostrar ainda.",
+    importedHint:
+      "O texto vem do repositório. Aqui você muda só o projeto e o componente.",
+    openSource: "Abrir o original",
+    refresh: "Atualizar do repositório",
+    refreshing: "Atualizando",
+    refreshAll: "Atualizar importados",
+    refreshed: (title: string) => `${title} foi atualizado`,
+    refreshedAll: (total: number) =>
+      total === 1
+        ? "1 documento atualizado"
+        : `${total} documentos atualizados`,
+    refreshFailed: (names: string) => `Não foi possível atualizar: ${names}`,
+    saved: (title: string) => `${title} foi salvo`,
+    deleted: (title: string) => `${title} foi excluído`,
+    deleteTitle: (title: string) => `Excluir ${title}?`,
+    deleteWritten: "O texto será apagado do Poke. Não é possível desfazer.",
+    deleteImported:
+      "O documento sai do Poke, mas o arquivo continua no repositório.",
+    deleteConfirm: "Excluir documento",
+    import: {
+      title: "Importar documentos",
+      action: "Importar",
+      description: "Escolha os arquivos Markdown de um repositório.",
+      repository: "Repositório",
+      chooseRepository: "Escolha um repositório",
+      noRepositoriesTitle: "Nenhum repositório importado",
+      noRepositoriesDescription:
+        "Importe um repositório do GitHub para escolher seus documentos.",
+      files: "Arquivos",
+      filter: "Filtrar por caminho",
+      noFiles: "Este repositório não tem arquivos Markdown de até 500 KB.",
+      noMatches: "Nenhum arquivo com este caminho.",
+      truncated:
+        "O repositório é muito grande e o GitHub enviou só parte da lista.",
+      destination: "Vínculo com o catálogo",
+      submit: (total: number) =>
+        total === 0
+          ? "Importar"
+          : total === 1
+            ? "Importar 1 documento"
+            : `Importar ${total} documentos`,
+      done: (total: number) =>
+        total === 1
+          ? "1 documento importado"
+          : `${total} documentos importados`,
+      issuesTitle: "Alguns arquivos não foram importados",
+      alreadyImported: "Já estava importado.",
+      goToList: "Ver documentação",
+    },
+  },
+  environments: {
+    create: "Novo ambiente",
+    save: "Cadastrar ambiente",
+    edit: "Editar ambiente",
+    title: "Ambientes",
+    search: "Pesquisar",
+    searchPlaceholder: "Nome, endereço, projeto ou hospedagem",
+    all: "Todos",
+    allStatuses: "Todas",
+    clearFilters: "Limpar filtros",
+    results: (total: number) =>
+      total === 1 ? "1 ambiente" : `${total} ambientes`,
+    emptyTitle: "Nenhum ambiente cadastrado",
+    emptyDescription:
+      "Registre onde cada componente está publicado para acompanhar se ele responde.",
+    noResultsTitle: "Nenhum ambiente encontrado",
+    noResultsDescription: "Mude a pesquisa ou limpe os filtros.",
+    notFoundTitle: "Ambiente não encontrado",
+    notFoundDescription: "Ele pode ter sido excluído.",
+    backToList: "Ir para os ambientes",
+    projectSection: {
+      title: "Ambientes",
+      empty: "Nenhum ambiente nos componentes deste projeto.",
+    },
+    fields: {
+      name: "Nome",
+      kind: "Tipo",
+      url: "Endereço",
+      healthUrl: "Endereço de verificação",
+      hosting: "Hospedagem",
+      description: "Descrição",
+      status: "Situação",
+      lastCheck: "Última verificação",
+      component: "Componente",
+    },
+    healthUrlHint:
+      "Opcional. Use quando houver uma rota própria, como /health. Em branco, o endereço acima é verificado.",
+    hostingHint: "Opcional. Por exemplo, Azure ou servidor próprio.",
+    kinds: {
+      development: "Desenvolvimento",
+      staging: "Homologação",
+      production: "Produção",
+    },
+    statuses: {
+      unchecked: "Não verificado",
+      up: "Respondendo",
+      down: "Com falha",
+      blocked: "Bloqueado",
+    },
+    never: "Nunca",
+    none: "Não informada",
+    sameAddress: "O mesmo endereço",
+    check: "Verificar agora",
+    checking: "Verificando",
+    checkAll: "Verificar todos",
+    checkedAll: "Verificação concluída",
+    history: "Histórico",
+    emptyHistory: "Nenhuma verificação feita.",
+    checkedAt: "Verificado em",
+    result: "Resultado",
+    detail: "Detalhe",
+    responded: (status: number, latency: number) =>
+      `HTTP ${status} em ${latency} ms`,
+    errors: {
+      blocked_address:
+        "O endereço é local ou reservado, então nada foi consultado. Para permitir, adicione o host a HEALTH_CHECK_ALLOWED_HOSTS, no .env, e reinicie o Poke.",
+      timeout: "Sem resposta em 5 segundos.",
+      dns_error: "O nome do endereço não foi encontrado.",
+      connection_refused: "O servidor recusou a conexão.",
+      tls_error: "O certificado HTTPS não é válido.",
+      connection_error: "Não foi possível conectar.",
+    } as Record<string, string>,
+    saved: (name: string) => `${name} foi salvo`,
+    deleted: (name: string) => `${name} foi excluído`,
+    deleteTitle: (name: string) => `Excluir ${name}?`,
+    deleteDescription:
+      "O ambiente e o histórico de verificações saem do Poke. O serviço publicado não muda.",
+    deleteConfirm: "Excluir ambiente",
+    summary: {
+      open: "Ver ambientes",
+      total: "Ambientes",
+      down: "Ambientes com falha",
+    },
+  },
+  search: {
+    title: "Pesquisar no Poke",
+    open: "Pesquisar",
+    label: "O que você procura?",
+    hint: "Digite pelo menos 2 letras.",
+    loading: "Pesquisando",
+    empty: (q: string) => `Nada encontrado para "${q}".`,
+    total: (total: number) =>
+      total === 1 ? "1 resultado" : `${total} resultados`,
+    groups: {
+      projects: "Projetos",
+      components: "Componentes",
+      repositories: "Repositórios",
+      documentation: "Documentação",
+      environments: "Ambientes",
+    },
+  },
   settings: {
     appearance: "Aparência",
     theme: "Tema",
@@ -441,7 +638,6 @@ export const ptBR = {
   },
   feedback: {
     loading: "Carregando",
-    plannedTitle: "Este módulo ainda não está disponível",
     backToOverview: "Ir para a visão geral",
     errorTitle: "Não foi possível carregar esta página",
     errorDescription:

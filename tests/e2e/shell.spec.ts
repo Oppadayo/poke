@@ -1,5 +1,5 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { collectErrors, expectAccessible } from "../support/page-checks";
 
 const routes = [
   ["/overview", "Visão geral"],
@@ -7,45 +7,39 @@ const routes = [
   ["/catalog/new", "Novo projeto"],
   ["/repositories", "Repositórios"],
   ["/documentation", "Documentação"],
+  ["/documentation/new", "Novo documento"],
+  ["/documentation/import", "Importar documentos"],
   ["/environments", "Ambientes"],
+  ["/environments/new", "Novo ambiente"],
   ["/settings", "Configurações"],
   ["/settings/integrations", "Integrações"],
   ["/settings/integrations/github", "GitHub"],
 ] as const;
 
-for (const colorScheme of ["light", "dark"] as const) {
-  for (const width of [320, 1280]) {
-    test(`routes are accessible in ${colorScheme} at ${width}px`, async ({
-      page,
-    }) => {
-      const errors: string[] = [];
-      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-      page.on("pageerror", (error) => errors.push(error.message));
-      await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-      await page.setViewportSize({ width, height: 800 });
+for (const [path, heading] of routes) {
+  test(`${path} is accessible in both themes, down to 320px`, async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    if (path === "/overview") {
+      await expect(page.getByText("Conectado", { exact: true })).toBeVisible();
+    }
 
-      for (const [path, heading] of routes) {
-        await page.goto(path);
-        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-          heading,
-        );
-        if (path === "/overview") {
-          await expect(
-            page.getByText("Conectado", { exact: true }),
-          ).toBeVisible();
-        }
-        const overflow = await page.evaluate(
-          () => document.documentElement.scrollWidth - window.innerWidth,
-        );
-        expect(overflow, `${path} overflows`).toBeLessThanOrEqual(0);
-        const { violations } = await new AxeBuilder({ page })
-          .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-          .analyze();
-        expect(violations, path).toEqual([]);
+    for (const colorScheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect(page.locator("html")).toHaveClass(
+        colorScheme === "dark" ? /\bdark\b/ : /^(?!.*\bdark\b)/,
+      );
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        await expectAccessible(page);
       }
-      expect(errors).toEqual([]);
-    });
-  }
+    }
+    expect(errors).toEqual([]);
+  });
 }
 
 test("navigates by keyboard, starting with the skip link", async ({ page }) => {

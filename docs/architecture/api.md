@@ -18,12 +18,24 @@ Uso interno da interface. Sem autenticação, disponível apenas em `localhost`.
 | `/api/repositories/import`              | POST               |
 | `/api/repositories/[id]`                | GET, PATCH, DELETE |
 | `/api/repositories/[id]/[lista]`        | GET                |
+| `/api/documentation`                    | GET, POST          |
+| `/api/documentation/files`              | GET                |
+| `/api/documentation/import`             | POST               |
+| `/api/documentation/refresh`            | POST               |
+| `/api/documentation/[id]`               | GET, PATCH, DELETE |
+| `/api/documentation/[id]/refresh`       | POST               |
+| `/api/environments`                     | GET, POST          |
+| `/api/environments/check`               | POST               |
+| `/api/environments/[id]`                | GET, PATCH, DELETE |
+| `/api/environments/[id]/check`          | POST               |
+| `/api/environments/[id]/checks`         | GET                |
+| `/api/search`                           | GET                |
 
 `[lista]` é `commits`, `branches`, `pull-requests`, `issues`, `actions`, `releases`, `readme` ou `languages`.
 
 ## Listagens
 
-Aceitam `q`, `page` (padrão 1) e `pageSize` (padrão 20, máximo 100). Projetos também filtram por `status`; componentes, por `projectId`, `type` e `lifecycle`; repositórios, por `visibility`, `language` e `projectId`.
+Aceitam `q`, `page` (padrão 1) e `pageSize` (padrão 20, máximo 100). Projetos também filtram por `status`; componentes, por `projectId`, `type` e `lifecycle`; repositórios, por `visibility`, `language` e `projectId`; documentos, por `projectId` e `componentId`; ambientes, por `kind`, `status`, `projectId` e `componentId`.
 
 ```json
 { "items": [], "page": 1, "pageSize": 20, "total": 0 }
@@ -44,6 +56,36 @@ Uma página além do fim devolve a última existente. A pesquisa ignora maiúscu
 - `connect` e `sync` recebem `{}`. O token vem do servidor e nunca aparece nas respostas.
 - As listas do GitHub aceitam `page` e respondem com `items`, `page` e `hasNext`, porque o total é desconhecido. `pull-requests` e `issues` aceitam `state` (`open`, `closed` ou `all`); `releases` aceita `kind=tags`.
 
+## Documentação
+
+- `POST /api/documentation` recebe `title`, `content`, `projectId` e, opcionalmente, `componentId`.
+- `GET /api/documentation/files?repositoryId=` lista os arquivos `.md` e `.markdown` de até 500 KB e indica os já importados. `isTruncated` avisa que o GitHub enviou só parte da lista.
+- `POST /api/documentation/import` recebe até 50 caminhos e devolve um resultado por arquivo:
+
+  ```json
+  { "repositoryId": "…", "paths": ["docs/guia.md"], "projectId": "…" }
+  ```
+
+- `PATCH` em um documento importado aceita só o vínculo. O texto muda com `refresh`, que relê o arquivo.
+- `POST /api/documentation/refresh` relê todos os importados e responde `{ "updated": 3, "failed": ["docs/antigo.md"] }`.
+
+## Ambientes
+
+- `POST /api/environments` recebe `componentId`, `name`, `kind` (`development`, `staging` ou `production`), `url` e, opcionalmente, `healthUrl`, `hosting` e `description`. O componente não muda depois.
+- `check` consulta `healthUrl` ou, na falta dele, `url`. Uma falha do serviço responde 200 com `status: "down"`: a verificação funcionou.
+- `checks` devolve as 20 verificações mais recentes.
+
+| `status`    | Significado                                                                                                                                        |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `unchecked` | Nunca verificado, ou o endereço mudou                                                                                                              |
+| `up`        | Respondeu 2xx ou 3xx                                                                                                                               |
+| `down`      | `errorCode` traz `http_error`, `timeout`, `dns_error`, `connection_refused`, `tls_error` ou `connection_error`                                     |
+| `blocked`   | Endereço local ou reservado fora de `HEALTH_CHECK_ALLOWED_HOSTS`; nada foi consultado ([ADR 0006](../adr/0006-documentation-and-health-checks.md)) |
+
+## Pesquisa
+
+`GET /api/search?q=` exige de 2 a 100 caracteres e devolve até cinco resultados em cada grupo: `projects`, `components`, `repositories`, `documentation` e `environments`. Cada resultado tem `id`, `title`, `detail` e `href`.
+
 ## Erros
 
 ```json
@@ -56,6 +98,8 @@ Uma página além do fim devolve a última existente. A pesquisa ignora maiúscu
 | 404    | `not_found`                  | Registro inexistente                                         |
 | 409    | `conflict`                   | Registro duplicado                                           |
 | 409    | `project_has_components`     | Exclusão de projeto com componentes                          |
+| 409    | `project_has_documentation`  | Exclusão de projeto com documentos                           |
+| 409    | `component_has_environments` | Exclusão de componente com ambientes                         |
 | 409    | `integration_not_configured` | `GITHUB_TOKEN` ausente                                       |
 | 409    | `integration_not_connected`  | GitHub desconectado                                          |
 | 409    | `sync_in_progress`           | Outra sincronização em andamento                             |

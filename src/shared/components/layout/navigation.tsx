@@ -42,7 +42,7 @@ function NavigationList({
   onNavigate,
   activeId,
 }: NavigationProps & { activeId?: ModuleId }) {
-  const renderItem = ({ id, href, icon: Icon, available }: PortalModule) => (
+  const renderItem = ({ id, href, icon: Icon }: PortalModule) => (
     <li key={id}>
       <Tooltip>
         <TooltipTrigger asChild>
@@ -59,11 +59,6 @@ function NavigationList({
             <span className="truncate sidebar-collapsed:sr-only">
               {messages.modules[id].name}
             </span>
-            {!available && (
-              <span className="ml-auto text-xs whitespace-nowrap sidebar-collapsed:sr-only">
-                {messages.shell.planned}
-              </span>
-            )}
           </Link>
         </TooltipTrigger>
         {iconOnly && (

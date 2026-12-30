@@ -1,30 +1,38 @@
 # Arquitetura da informação
 
-| Rota                            | Módulo        | Conteúdo                                  | Estado     |
-| ------------------------------- | ------------- | ----------------------------------------- | ---------- |
-| `/`                             |               | Redireciona para `/overview`              | Disponível |
-| `/overview`                     | Visão geral   | Projetos, repositórios, sistema e módulos | Disponível |
-| `/catalog`                      | Catálogo      | Projetos, com pesquisa e filtros          | Disponível |
-| `/catalog/new`                  | Catálogo      | Cadastro de projeto                       | Disponível |
-| `/catalog/[slug]`               | Catálogo      | Detalhes e componentes                    | Disponível |
-| `/catalog/[slug]/edit`          | Catálogo      | Edição de projeto                         | Disponível |
-| `/repositories`                 | Repositórios  | Importados, com pesquisa e filtros        | Disponível |
-| `/repositories/import`          | Repositórios  | Escolha e importação em lote              | Disponível |
-| `/repositories/[id]`            | Repositórios  | Detalhes em nove abas (`?tab=`)           | Disponível |
-| `/documentation`                | Documentação  | Documentos por projeto                    | Sprint 4   |
-| `/environments`                 | Ambientes     | URLs e disponibilidade                    | Sprint 4   |
-| `/settings`                     | Configurações | Aparência e integrações                   | Disponível |
-| `/settings/integrations`        | Configurações | Serviços externos                         | Disponível |
-| `/settings/integrations/github` | Configurações | Conexão e sincronizações do GitHub        | Disponível |
+| Rota                            | Módulo        | Conteúdo                                                    |
+| ------------------------------- | ------------- | ----------------------------------------------------------- |
+| `/`                             |               | Redireciona para `/overview`                                |
+| `/overview`                     | Visão geral   | Projetos, ambientes, repositórios e sistema                 |
+| `/catalog`                      | Catálogo      | Projetos, com pesquisa e filtros                            |
+| `/catalog/new`                  | Catálogo      | Cadastro de projeto                                         |
+| `/catalog/[slug]`               | Catálogo      | Detalhes, componentes, ambientes, repositórios e documentos |
+| `/catalog/[slug]/edit`          | Catálogo      | Edição de projeto                                           |
+| `/repositories`                 | Repositórios  | Importados, com pesquisa e filtros                          |
+| `/repositories/import`          | Repositórios  | Escolha e importação em lote                                |
+| `/repositories/[id]`            | Repositórios  | Detalhes em nove abas (`?tab=`)                             |
+| `/documentation`                | Documentação  | Documentos por projeto e componente                         |
+| `/documentation/new`            | Documentação  | Documento escrito no Poke                                   |
+| `/documentation/import`         | Documentação  | Escolha de arquivos de um repositório                       |
+| `/documentation/[id]`           | Documentação  | Leitura do documento                                        |
+| `/documentation/[id]/edit`      | Documentação  | Edição; só o vínculo, se importado                          |
+| `/environments`                 | Ambientes     | Endereços e situação, com pesquisa e filtros                |
+| `/environments/new`             | Ambientes     | Cadastro de ambiente                                        |
+| `/environments/[id]`            | Ambientes     | Situação, detalhes e histórico                              |
+| `/environments/[id]/edit`       | Ambientes     | Edição de ambiente                                          |
+| `/settings`                     | Configurações | Aparência e integrações                                     |
+| `/settings/integrations`        | Configurações | Serviços externos                                           |
+| `/settings/integrations/github` | Configurações | Conexão e sincronizações do GitHub                          |
 
 ## Navegação
 
 - O menu lateral lista os módulos. Configurações fica separado, no fim.
 - A trilha no cabeçalho mostra a posição e sempre permite voltar à visão geral.
 - Recolher o menu mantém os ícones, com nome em tooltip e para leitores de tela.
+- A pesquisa no cabeçalho, ou `Ctrl+K`, procura em todos os módulos.
 - A primeira parada do teclado é "Pular para o conteúdo".
 
-Os módulos são declarados em [`modules.ts`](../../src/shared/navigation/modules.ts). Para liberar um, altere `available`.
+Os módulos são declarados em [`modules.ts`](../../src/shared/navigation/modules.ts).
 
 ## Preferências
 

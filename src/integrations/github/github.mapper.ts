@@ -2,6 +2,7 @@ import type {
   PipelineStatus,
   RemoteBranch,
   RemoteCommit,
+  RemoteDocument,
   RemoteIssue,
   RemoteLanguage,
   RemotePipelineRun,
@@ -134,6 +135,28 @@ export const toRelease = (data: GitHubRelease): RemoteRelease => ({
   isDraft: data.draft,
   publishedAt: data.published_at,
 });
+
+/** GitHub only sends the content of files up to 1 MB. */
+const MARKDOWN_LIMIT = 500_000;
+
+export const isImportableMarkdown = (path: string, size: number) =>
+  /\.(md|markdown)$/i.test(path) &&
+  !/(^|\/)node_modules\//.test(path) &&
+  size <= MARKDOWN_LIMIT;
+
+export function toDocument(data: {
+  content: string;
+  html_url: string | null;
+  download_url: string | null;
+}): RemoteDocument {
+  const imageUrl = data.download_url;
+  return {
+    content: Buffer.from(data.content, "base64").toString("utf8"),
+    url: data.html_url ?? "",
+    // Private files come with a temporary token in the query string.
+    imageBaseUrl: imageUrl && !new URL(imageUrl).search ? imageUrl : null,
+  };
+}
 
 /** GitHub returns bytes per language; the interface shows each share. */
 export function toLanguages(bytes: Record<string, number>): RemoteLanguage[] {

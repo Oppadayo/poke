@@ -6,7 +6,7 @@ import { Input, Select, Textarea } from "@/shared/components/ui/form-controls";
 import { messages } from "@/shared/i18n";
 import type { ComponentDto } from "../../application/dtos/catalog-dtos";
 import { useComponentForm } from "../view-models/use-component-form";
-import { FormFooter } from "./form-footer";
+import { FormFooter } from "@/shared/components/common/form-footer";
 
 const { fields, types, lifecycles, componentSlugHint, addComponent } =
   messages.catalog;

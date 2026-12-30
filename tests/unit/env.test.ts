@@ -30,4 +30,15 @@ describe("parseEnv", () => {
     expect(parse("https://github.example/api/v3")).not.toThrow();
     expect(parse("http://localhost:4000")).not.toThrow();
   });
+
+  it("reads the hosts health checks may reach", () => {
+    const parse = (HEALTH_CHECK_ALLOWED_HOSTS: string) =>
+      parseEnv({ HEALTH_CHECK_ALLOWED_HOSTS }).HEALTH_CHECK_ALLOWED_HOSTS;
+    expect(parseEnv({}).HEALTH_CHECK_ALLOWED_HOSTS).toEqual([]);
+    expect(parse(" Localhost:4000, 192.168.0.10 ,")).toEqual([
+      "localhost:4000",
+      "192.168.0.10",
+    ]);
+    expect(() => parse("http://localhost")).toThrow(/ALLOWED_HOSTS/);
+  });
 });

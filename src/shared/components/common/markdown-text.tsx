@@ -2,21 +2,42 @@
 
 import Markdown, { defaultUrlTransform } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import type { RemoteReadme } from "@/modules/integrations/domain/git-provider";
-import { ExternalLink } from "@/shared/components/common/external-link";
+import { isValidElement } from "react";
+import { Diagram } from "./diagram";
+import { ExternalLink } from "./external-link";
 
 /** Paths starting with `/` are relative to the root of the repository. */
-function resolveUrl(url: string, base: string) {
+function resolveUrl(url: string, base: string | null) {
+  if (!base) return URL.canParse(url) ? url : "";
   const path = url.startsWith("//") ? url : url.replace(/^\/+/, "");
   return URL.canParse(path, base) ? new URL(path, base).href : "";
+}
+
+function getDiagramCode(children: React.ReactNode): string | undefined {
+  if (!isValidElement<{ className?: string; children?: unknown }>(children)) {
+    return undefined;
+  }
+  const { className, children: code } = children.props;
+  return className === "language-mermaid" ? String(code) : undefined;
+}
+
+interface MarkdownTextProps {
+  content: string;
+  /** Page of the original file, for relative links. */
+  url?: string | null;
+  /** Base for relative images; without it they show only their text. */
+  imageBaseUrl?: string | null;
 }
 
 /**
  * Raw HTML in the file is dropped and unsafe links are removed. Headings go
  * down one level, below the title of the page.
  */
-export function Readme({ readme }: { readme: RemoteReadme }) {
-  const { content, url, imageBaseUrl } = readme;
+export function MarkdownText({
+  content,
+  url = null,
+  imageBaseUrl = null,
+}: MarkdownTextProps) {
   return (
     <div className="markdown">
       <Markdown
@@ -49,7 +70,11 @@ export function Readme({ readme }: { readme: RemoteReadme }) {
               <table>{children}</table>
             </div>
           ),
-          pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
+          pre({ children }) {
+            const diagram = getDiagramCode(children);
+            if (diagram) return <Diagram code={diagram} />;
+            return <pre tabIndex={0}>{children}</pre>;
+          },
         }}
       >
         {content}

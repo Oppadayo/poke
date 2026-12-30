@@ -44,7 +44,12 @@ export function createPrismaComponentRepository(
     async delete(id) {
       await prisma.component
         .delete({ where: { id } })
-        .catch((error) => translatePrismaError(error));
+        .catch((error) =>
+          translatePrismaError(
+            error,
+            new AppError("component_has_environments"),
+          ),
+        );
     },
   };
 }

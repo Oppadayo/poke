@@ -1,8 +1,9 @@
 "use client";
 
-import Link from "next/link";
+import { CatalogLinkFields } from "@/modules/catalog/presentation/components/catalog-link-fields";
 import { ProviderError } from "@/modules/integrations/presentation/components/provider-error";
 import { EmptyState } from "@/shared/components/common/empty-state";
+import { ImportIssues } from "@/shared/components/common/import-issues";
 import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 import { Section } from "@/shared/components/common/section";
 import { Button } from "@/shared/components/ui/button";
@@ -10,7 +11,6 @@ import { messages } from "@/shared/i18n";
 import type { ImportResultDto } from "../../application/dtos/repository-dtos";
 import { IMPORT_LIMIT } from "../../application/schemas/repository-schemas";
 import { AvailableRepositories } from "../components/available-repositories";
-import { ProjectSelect } from "../components/project-select";
 import { useImport, type DestinationType } from "../view-models/use-import";
 
 const text = messages.repositories.import;
@@ -24,27 +24,6 @@ function describeResult({ status, errorCode = "" }: ImportResultDto) {
     text.resultMessages[errorCode || status] ??
     messages.errors.codes[errorCode] ??
     messages.errors.generic
-  );
-}
-
-function ImportIssues({ issues }: { issues: ImportResultDto[] }) {
-  return (
-    <div role="alert" className="mb-10 border-t pt-4">
-      <h2 className="text-base font-medium">{text.issuesTitle}</h2>
-      <ul className="mt-2 mb-4 space-y-2">
-        {issues.map((issue) => (
-          <li key={issue.fullName}>
-            <span className="font-medium wrap-anywhere">{issue.fullName}</span>
-            <span className="block text-muted-foreground">
-              {describeResult(issue)}
-            </span>
-          </li>
-        ))}
-      </ul>
-      <Button asChild variant="outline">
-        <Link href="/repositories">{text.goToList}</Link>
-      </Button>
-    </div>
   );
 }
 
@@ -64,7 +43,16 @@ export function ImportView() {
 
   return (
     <>
-      {view.issues.length > 0 && <ImportIssues issues={view.issues} />}
+      {view.issues.length > 0 && (
+        <ImportIssues
+          title={text.issuesTitle}
+          issues={view.issues.map((issue) => ({
+            name: issue.fullName,
+            message: describeResult(issue),
+          }))}
+          link={{ href: "/repositories", label: text.goToList }}
+        />
+      )}
       <Section id="available" title={text.select}>
         <AvailableRepositories view={view} />
       </Section>
@@ -89,12 +77,12 @@ export function ImportView() {
             ))}
           </fieldset>
           {view.destination === "project" && (
-            <ProjectSelect
-              value={view.projectId}
-              onChange={view.changeProject}
-              emptyLabel={text.chooseProject}
-              errorCode={view.projectError}
-              required
+            <CatalogLinkFields
+              value={{ projectId: view.projectId, componentId: "" }}
+              onChange={({ projectId }) => view.changeProject(projectId)}
+              errorCodes={{ projectId: view.projectError }}
+              required="project"
+              hideComponent
             />
           )}
           {(view.errorMessage || view.isOverLimit) && (
@@ -104,13 +92,15 @@ export function ImportView() {
           )}
           <Button
             disabled={
-              view.selected.size === 0 || view.isOverLimit || view.isImporting
+              view.selection.selected.size === 0 ||
+              view.isOverLimit ||
+              view.isImporting
             }
             onClick={view.submit}
           >
             {view.isImporting
               ? text.importing
-              : text.submit(view.selected.size)}
+              : text.submit(view.selection.selected.size)}
           </Button>
         </div>
       </Section>

@@ -1,26 +1,8 @@
-import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { collectErrors, expectAccessible } from "../support/page-checks";
 
 // The connection is shared, so these run in order.
 test.describe.configure({ mode: "serial" });
-
-async function expectAccessible(page: Page) {
-  const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
-  );
-  expect(overflow, `${page.url()} overflows`).toBeLessThanOrEqual(0);
-  const { violations } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
-    .analyze();
-  expect(violations, page.url()).toEqual([]);
-}
-
-function collectErrors(page: Page) {
-  const errors: string[] = [];
-  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  page.on("pageerror", (error) => errors.push(error.message));
-  return errors;
-}
 
 test("asks to connect before importing", async ({ page }) => {
   await page.goto("/repositories/import");
@@ -184,6 +166,49 @@ test("pages commits, links a component and removes the repository", async ({
   await expect(page).toHaveURL("/repositories");
   await expect(page.getByRole("link", { name: "octo/web" })).toBeVisible();
   await expect(page.getByRole("link", { name: "octo/api" })).toBeHidden();
+});
+
+test("imports documents and draws their diagrams", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/documentation/import");
+  await page
+    .getByRole("combobox", { name: "Repositório" })
+    .selectOption({ label: "octo/web" });
+  await page.getByRole("checkbox", { name: "docs/guide.md" }).check();
+  await expect(page.getByText("docs/huge.md")).toBeHidden();
+  await expect(page.getByRole("combobox", { name: "Projeto" })).toHaveValue(
+    /.+/,
+  );
+  await expectAccessible(page);
+  await page.getByRole("button", { name: "Importar 1 documento" }).click();
+
+  await expect(page).toHaveURL("/documentation");
+  await page.getByRole("link", { name: "Guia de publicação" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Guia de publicação",
+  );
+  await expect(page).toHaveTitle(/Guia de publicação/);
+  const diagram = page.getByRole("img", { name: "Diagrama" });
+  await expect(diagram.locator("svg")).toBeVisible();
+  await expect(diagram).toContainText("API");
+  await expectAccessible(page);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await expectAccessible(page);
+
+  await page.getByRole("button", { name: "Atualizar do repositório" }).click();
+  await expect(page.getByText("foi atualizado")).toBeVisible();
+  await page.getByRole("link", { name: "Editar vínculo" }).click();
+  await expect(page.getByRole("combobox", { name: "Projeto" })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Título" })).toHaveCount(0);
+
+  await page.goto("/documentation/import");
+  await page
+    .getByRole("combobox", { name: "Repositório" })
+    .selectOption({ label: "octo/web" });
+  await expect(
+    page.getByRole("checkbox", { name: "docs/guide.md" }),
+  ).toBeDisabled();
+  expect(errors).toEqual([]);
 });
 
 test("syncs, disconnects and keeps what was imported", async ({ page }) => {

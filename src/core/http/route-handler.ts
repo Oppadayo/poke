@@ -11,6 +11,8 @@ const statusByCode: Record<AppErrorCode, number> = {
   not_found: 404,
   conflict: 409,
   project_has_components: 409,
+  project_has_documentation: 409,
+  component_has_environments: 409,
   integration_not_configured: 409,
   integration_not_connected: 409,
   sync_in_progress: 409,

@@ -15,32 +15,28 @@ export interface PortalModule {
   id: ModuleId;
   href: string;
   icon: LucideIcon;
-  available: boolean;
 }
 
 export const productModules: PortalModule[] = [
-  { id: "overview", href: "/overview", icon: LayoutList, available: true },
-  { id: "catalog", href: "/catalog", icon: Boxes, available: true },
+  { id: "overview", href: "/overview", icon: LayoutList },
+  { id: "catalog", href: "/catalog", icon: Boxes },
   {
     id: "repositories",
     href: "/repositories",
     icon: GitBranch,
-    available: true,
   },
   {
     id: "documentation",
     href: "/documentation",
     icon: BookOpen,
-    available: false,
   },
-  { id: "environments", href: "/environments", icon: Server, available: false },
+  { id: "environments", href: "/environments", icon: Server },
 ];
 
 export const settingsModule: PortalModule = {
   id: "settings",
   href: "/settings",
   icon: Settings,
-  available: true,
 };
 
 export function findActiveModule(pathname: string): PortalModule | undefined {

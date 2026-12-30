@@ -20,7 +20,7 @@ export interface ComponentFilter extends PageRequest {
 /**
  * Writes throw `AppError`: `conflict` for a slug already used in the project,
  * `not_found` for an unknown component and `validation_error` for an unknown
- * project.
+ * project. Deletion throws `component_has_environments` when blocked.
  */
 export interface ComponentRepository {
   list(filter: ComponentFilter): Promise<Page<Component>>;

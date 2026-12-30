@@ -55,11 +55,39 @@ Excluir um projeto ou componente desfaz o vínculo e mantém o repositório (`on
 
 Uma linha por sincronização: `running`, `success`, `partial` ou `failed`. `errorMessage` traz um código de erro ou os nomes dos repositórios que falharam. Só uma sincronização roda por vez; após 10 minutos, uma execução sem fim é dada como interrompida.
 
+## Documentation
+
+| Campo                       | Regra                                                                         |
+| --------------------------- | ----------------------------------------------------------------------------- |
+| `projectId`                 | Obrigatório; impede excluir o projeto (`Restrict`)                            |
+| `componentId`               | Opcional; precisa ser do projeto; desfeito ao excluir o componente            |
+| `repositoryId`, `path`      | Origem, nula quando escrito no Poke; únicos em conjunto                       |
+| `title`, `content`          | Até 200 e 500.000 caracteres; vêm do arquivo quando importado                 |
+| `searchText`                | Título e texto sem maiúsculas e acentos, para a pesquisa                      |
+| `sourceUrl`, `imageBaseUrl` | Página do arquivo e base das imagens; a segunda é nula em repositório privado |
+| `importedAt`                | Última leitura do repositório                                                 |
+
+Remover um repositório do Poke mantém os documentos, que passam a ser editáveis.
+
+## Environment
+
+| Campo                     | Regra                                                               |
+| ------------------------- | ------------------------------------------------------------------- |
+| `componentId`             | Obrigatório; não muda após a criação; impede excluir o componente   |
+| `name`                    | Único no componente, até 80 caracteres                              |
+| `kind`                    | `development`, `staging` ou `production`                            |
+| `url`, `healthUrl`        | HTTP ou HTTPS, sem usuário e senha; `healthUrl` é opcional          |
+| `hosting`, `description`  | Opcionais                                                           |
+| `status`, `lastCheckedAt` | Última verificação; voltam ao estado inicial quando o endereço muda |
+
+## HealthCheck
+
+Uma linha por verificação, com situação, código HTTP, tempo de resposta e código do erro. É excluída com o ambiente (`Cascade`).
+
 ## Próximas entidades
 
-| Entidade                                | Sprint          |
-| --------------------------------------- | --------------- |
-| Documentation, Environment, HealthCheck | 4               |
-| Dependency                              | Pós-MVP (0.4.0) |
+| Entidade   | Sprint          |
+| ---------- | --------------- |
+| Dependency | Pós-MVP (0.4.0) |
 
 Ao adicionar uma entidade, registre aqui cardinalidades, regras de exclusão, restrições, índices e identificadores únicos.

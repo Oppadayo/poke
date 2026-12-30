@@ -68,3 +68,19 @@ export function useDeleteComponent() {
     onSuccess,
   });
 }
+
+/** Projects to choose from in a form of any module. */
+export function useProjectOptions() {
+  return useQuery({
+    queryKey: [CATALOG_KEY, "project-options"],
+    queryFn: projectsApi.listOptions,
+  });
+}
+
+export function useComponentOptions(projectId: string) {
+  return useQuery({
+    queryKey: [CATALOG_KEY, "component-options", projectId],
+    queryFn: () => componentsApi.listOptions(projectId),
+    enabled: Boolean(projectId),
+  });
+}

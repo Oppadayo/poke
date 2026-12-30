@@ -5,9 +5,15 @@ import { messages } from "@/shared/i18n";
 import { useReadme } from "../hooks/use-repository-queries";
 
 /** The Markdown renderer is only downloaded when this tab is opened. */
-const Readme = dynamic(() => import("./readme").then((m) => m.Readme), {
-  loading: () => <ListSkeleton rows={6} />,
-});
+const MarkdownText = dynamic(
+  () =>
+    import("@/shared/components/common/markdown-text").then(
+      (m) => m.MarkdownText,
+    ),
+  {
+    loading: () => <ListSkeleton rows={6} />,
+  },
+);
 
 export function ReadmePanel({ repositoryId }: { repositoryId: string }) {
   const { data, error, refetch } = useReadme(repositoryId);
@@ -22,5 +28,5 @@ export function ReadmePanel({ repositoryId }: { repositoryId: string }) {
       </p>
     );
   }
-  return <Readme readme={data} />;
+  return <MarkdownText {...data} />;
 }

@@ -2,12 +2,30 @@
 
 import { X } from "lucide-react";
 import { AlertDialog, Dialog } from "radix-ui";
+import { useRef } from "react";
 import { Button } from "@/shared/components/ui/button";
 import { messages } from "@/shared/i18n";
+import { cn } from "@/shared/utils/cn";
 
 const overlayStyles = "fixed inset-0 z-40 bg-black/60";
 const contentStyles =
   "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-md border bg-popover p-6 text-popover-foreground";
+
+/** Without a trigger component, the library loses the focus on closing. */
+function useFocusReturn(onClose?: (event: Event) => void) {
+  const opener = useRef<Element>(null);
+  return {
+    onOpenAutoFocus() {
+      opener.current = document.activeElement;
+    },
+    onCloseAutoFocus(event: Event) {
+      onClose?.(event);
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      if (opener.current instanceof HTMLElement) opener.current.focus();
+    },
+  };
+}
 
 interface DialogProps {
   open: boolean;
@@ -19,13 +37,29 @@ export function FormDialog({
   open,
   onOpenChange,
   title,
+  className,
   children,
-}: DialogProps & { children: React.ReactNode }) {
+}: DialogProps & { className?: string; children: React.ReactNode }) {
+  const focusReturn = useFocusReturn();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className={overlayStyles} />
-        <Dialog.Content aria-describedby={undefined} className={contentStyles}>
+        <Dialog.Content
+          {...focusReturn}
+          onOpenAutoFocus={(event) => {
+            focusReturn.onOpenAutoFocus();
+            // The close button comes first, but people open this to type.
+            const field = (
+              event.currentTarget as Element | null
+            )?.querySelector<HTMLElement>("input, select, textarea");
+            if (!field) return;
+            event.preventDefault();
+            field.focus();
+          }}
+          aria-describedby={undefined}
+          className={cn(contentStyles, className)}
+        >
           <div className="mb-6 flex items-center justify-between gap-4">
             <Dialog.Title className="text-base font-semibold">
               {title}
@@ -69,14 +103,12 @@ export function ConfirmDialog({
   error,
   onCloseAutoFocus,
 }: ConfirmDialogProps) {
+  const focusReturn = useFocusReturn(onCloseAutoFocus);
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className={overlayStyles} />
-        <AlertDialog.Content
-          className={contentStyles}
-          onCloseAutoFocus={onCloseAutoFocus}
-        >
+        <AlertDialog.Content {...focusReturn} className={contentStyles}>
           <AlertDialog.Title className="text-base font-semibold break-words">
             {title}
           </AlertDialog.Title>

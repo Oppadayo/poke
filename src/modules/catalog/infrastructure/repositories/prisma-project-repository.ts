@@ -83,11 +83,19 @@ export function createPrismaProjectRepository(
         .then(toDomain, translatePrismaError),
 
     async delete(id) {
-      await prisma.project
-        .delete({ where: { id } })
-        .catch((error) =>
-          translatePrismaError(error, new AppError("project_has_components")),
+      await prisma.project.delete({ where: { id } }).catch(async (error) => {
+        const components = await prisma.component.count({
+          where: { projectId: id },
+        });
+        return translatePrismaError(
+          error,
+          new AppError(
+            components > 0
+              ? "project_has_components"
+              : "project_has_documentation",
+          ),
         );
+      });
     },
   };
 }

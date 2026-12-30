@@ -4,13 +4,7 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import type {
-  ComponentDto,
-  ProjectDto,
-} from "@/modules/catalog/application/dtos/catalog-dtos";
 import type { ItemState } from "@/modules/integrations/domain/git-provider";
-import { apiRequest, toQuery } from "@/shared/api/api-client";
-import type { Page } from "@/shared/types/page";
 import type { RepositoryDto } from "../../application/dtos/repository-dtos";
 import type { LinkRepositoryInput } from "../../application/schemas/repository-schemas";
 import {
@@ -24,9 +18,6 @@ const KEY = "repositories";
 
 /** Saves provider requests, which are limited; syncing discards this cache. */
 const PROVIDER_STALE_TIME = 60_000;
-
-/** Largest page the catalog API returns. */
-const MAX_OPTIONS = 100;
 
 function useInvalidateRepositories() {
   const queryClient = useQueryClient();
@@ -118,26 +109,5 @@ export function useReadme(id: string) {
     queryKey: [KEY, "activity", id, "readme"],
     queryFn: () => repositoriesApi.readme(id),
     staleTime: PROVIDER_STALE_TIME,
-  });
-}
-
-export function useProjectOptions() {
-  return useQuery({
-    queryKey: ["catalog", "project-options"],
-    queryFn: () =>
-      apiRequest<Page<ProjectDto>>(
-        `/api/projects?${toQuery({ pageSize: MAX_OPTIONS })}`,
-      ),
-  });
-}
-
-export function useComponentOptions(projectId: string) {
-  return useQuery({
-    queryKey: ["catalog", "component-options", projectId],
-    queryFn: () =>
-      apiRequest<Page<ComponentDto>>(
-        `/api/components?${toQuery({ projectId, pageSize: MAX_OPTIONS })}`,
-      ),
-    enabled: Boolean(projectId),
   });
 }

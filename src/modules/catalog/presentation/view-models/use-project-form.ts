@@ -7,7 +7,7 @@ import type { ProjectDto } from "../../application/dtos/catalog-dtos";
 import { projectFormSchema } from "../../application/schemas/project-schemas";
 import { slugify } from "../../domain/slug";
 import { useSaveProject } from "../hooks/use-catalog-queries";
-import { applyServerErrors } from "./apply-server-errors";
+import { applyServerErrors } from "@/shared/forms/apply-server-errors";
 
 export function useProjectForm(project?: ProjectDto) {
   const router = useRouter();

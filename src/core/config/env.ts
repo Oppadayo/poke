@@ -10,6 +10,11 @@ function isSafeApiUrl(value: string) {
   );
 }
 
+/** Accepts `host`, for any port, or `host:port`. */
+const allowedHostSchema = z
+  .string()
+  .regex(/^([\w.-]+|\[[\da-f:]+\])(:\d+)?$/, "must be a list of hosts");
+
 const envSchema = z.object({
   DATABASE_URL: z
     .string()
@@ -24,6 +29,17 @@ const envSchema = z.object({
     .string()
     .refine(isSafeApiUrl, "must be an HTTPS URL")
     .default("https://api.github.com"),
+  HEALTH_CHECK_ALLOWED_HOSTS: z
+    .string()
+    .default("")
+    .transform((list) =>
+      list
+        .toLowerCase()
+        .split(",")
+        .map((host) => host.trim())
+        .filter(Boolean),
+    )
+    .pipe(z.array(allowedHostSchema)),
 });
 
 export type Env = z.infer<typeof envSchema>;

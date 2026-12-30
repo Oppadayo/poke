@@ -1,4 +1,5 @@
 import { AppError, hasErrorCode } from "@/core/errors/app-error";
+import type { CatalogLink } from "@/modules/catalog/application/use-cases/validate-link";
 import type { IntegrationUseCases } from "@/modules/integrations/application/integration-use-cases";
 import type {
   GitProvider,
@@ -21,9 +22,7 @@ const SUMMARY_ITEMS = 5;
 
 /** The part of the catalog this module depends on. */
 export interface CatalogGateway {
-  projectExists(id: string): Promise<boolean>;
-  /** Project of a component, or `null` when it does not exist. */
-  findComponentProject(id: string): Promise<string | null>;
+  validateLink(link: CatalogLink): Promise<void>;
   createProject(repository: RemoteRepository): Promise<{ id: string }>;
 }
 
@@ -63,9 +62,7 @@ export function createRepositoryUseCases(
       integrations.withProvider(provider, async (git, integration) => {
         const projectId =
           destination.type === "project" ? destination.projectId : null;
-        if (projectId && !(await catalog.projectExists(projectId))) {
-          throw new AppError("validation_error", { projectId: "not_found" });
-        }
+        await catalog.validateLink({ projectId, componentId: null });
 
         async function importOne(fullName: string): Promise<ImportResultDto> {
           const snapshot = await git.getSnapshot(fullName);
@@ -111,12 +108,7 @@ export function createRepositoryUseCases(
       }),
 
     async link(id: string, link: LinkRepositoryInput) {
-      if (link.componentId) {
-        const projectId = await catalog.findComponentProject(link.componentId);
-        if (projectId !== link.projectId) {
-          throw new AppError("validation_error", { componentId: "not_found" });
-        }
-      }
+      await catalog.validateLink(link);
       await repositories.updateLink(id, link);
       return get(id);
     },

@@ -59,11 +59,25 @@ Portal **web** client.
 [Unsafe](javascript:alert(1))
 `;
 
-/** Tests may add, change or remove entries of `repositories`. */
+const GUIDE = `# Guia de publicação
+
+A configuração da fila fica no servidor.
+
+\`\`\`mermaid
+flowchart LR
+  A[Web] --> B[API]
+\`\`\`
+`;
+
+/** Tests may add, change or remove entries of `repositories` and `files`. */
 export function createFakeGitHub() {
   const state = { requests: [] };
   const reset = () => {
     state.requests.length = 0;
+    state.files = {
+      "README.md": README,
+      "docs/guide.md": GUIDE,
+    };
     state.repositories = [
       repository(1, "web"),
       repository(2, "api", {
@@ -108,6 +122,23 @@ export function createFakeGitHub() {
       return reply(response, 403, { message: "Resource not accessible" });
     }
     const isEmpty = name === "empty";
+    const file = resource.match(/^contents\/(.+)$/)?.[1];
+    if (file) {
+      const path = decodeURIComponent(file);
+      const content = state.files[path];
+      if (content === undefined) {
+        return reply(response, 404, { message: "Not Found" });
+      }
+      const raw = `https://raw.githubusercontent.com/octo/${name}/main/${path}`;
+      return reply(response, 200, {
+        type: "file",
+        path,
+        size: content.length,
+        content: Buffer.from(content).toString("base64"),
+        html_url: `https://github.com/octo/${name}/blob/main/${path}`,
+        download_url: data.private ? `${raw}?token=temporary` : raw,
+      });
+    }
     const list = (items) => replyList(response, url, isEmpty ? [] : items);
 
     switch (resource) {
@@ -176,6 +207,22 @@ export function createFakeGitHub() {
                   run(40, 1, "failure"),
                 ]
               : [],
+        });
+      case "git/trees/HEAD":
+        if (isEmpty) return reply(response, 409, { message: "Empty" });
+        return reply(response, 200, {
+          truncated: false,
+          tree: [
+            { type: "tree", path: "docs" },
+            { type: "blob", path: "src/index.ts", size: 10 },
+            { type: "blob", path: "node_modules/a/README.md", size: 10 },
+            { type: "blob", path: "docs/huge.md", size: 900_000 },
+            ...Object.entries(state.files).map(([path, content]) => ({
+              type: "blob",
+              path,
+              size: content.length,
+            })),
+          ],
         });
       case "languages":
         return reply(

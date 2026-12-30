@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { loadProject } from "@/modules/catalog/infrastructure/load-project";
+import { ProjectDocumentation } from "@/modules/documentation/presentation/components/project-documentation";
+import { ProjectEnvironments } from "@/modules/environments/presentation/components/project-environments";
 import { ProjectRepositories } from "@/modules/repositories/presentation/components/project-repositories";
 import { ListSkeleton } from "@/shared/components/common/list-skeleton";
 import { ProjectDetailView } from "@/modules/catalog/presentation/views/project-detail-view";
@@ -16,7 +18,9 @@ async function ProjectDetail({ params }: Pick<Props, "params">) {
   return (
     <>
       <ProjectDetailView project={project} />
+      <ProjectEnvironments projectId={project.id} />
       <ProjectRepositories projectId={project.id} />
+      <ProjectDocumentation projectId={project.id} />
     </>
   );
 }

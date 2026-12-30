@@ -6,13 +6,13 @@ A integração só lê dados. Use um token com o menor acesso possível.
 2. Escolha os repositórios que o Poke pode ver.
 3. Em _Repository permissions_, dê acesso **Read-only** a:
 
-   | Permissão     | Usada em                                   |
-   | ------------- | ------------------------------------------ |
-   | Metadata      | Lista de repositórios (obrigatória)        |
-   | Contents      | README, commits, branches, releases e tags |
-   | Pull requests | Pull requests                              |
-   | Issues        | Issues                                     |
-   | Actions       | Execuções e situação da pipeline           |
+   | Permissão     | Usada em                                               |
+   | ------------- | ------------------------------------------------------ |
+   | Metadata      | Lista de repositórios (obrigatória)                    |
+   | Contents      | README, documentos, commits, branches, releases e tags |
+   | Pull requests | Pull requests                                          |
+   | Issues        | Issues                                                 |
+   | Actions       | Execuções e situação da pipeline                       |
 
 4. Cole o token em `GITHUB_TOKEN`, no `.env`, e reinicie o Poke.
 5. Em **Configurações > Integrações > GitHub**, escolha **Conectar**. Depois, importe em **Repositórios > Importar**.

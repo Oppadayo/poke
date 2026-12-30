@@ -54,36 +54,43 @@ Linhas de texto corrido têm no máximo 65 caracteres.
 
 ## Componentes
 
-| Componente        | Uso                                                       |
-| ----------------- | --------------------------------------------------------- |
-| `AppShell`        | Estrutura das páginas: menu, cabeçalho e conteúdo         |
-| `PageHeader`      | Título, descrição e ações; um por página                  |
-| `Section`         | Bloco com rótulo e linha superior                         |
-| `StatusIndicator` | Estado com forma, cor e texto                             |
-| `EmptyState`      | Ausência de dados, com motivo e próximo passo             |
-| `ErrorState`      | Falha, com ação de recuperação                            |
-| `InlineError`     | Falha de uma parte da página, com nova tentativa          |
-| `Field`           | Rótulo, dica e erro ligados ao controle                   |
-| `FormDialog`      | Formulário curto sem sair da página                       |
-| `ConfirmDialog`   | Exclusão; explica o motivo quando está bloqueada          |
-| `DetailList`      | Pares de rótulo e valor                                   |
-| `IndicatorList`   | Números de destaque da visão geral                        |
-| `ExternalLink`    | Link para fora do Poke; avisa que abre em nova aba        |
-| `RepositoryTabs`  | Abas; a lista rola na horizontal em telas estreitas       |
-| `Pagination`      | Aparece só quando há mais de uma página                   |
-| `Skeleton`        | Carregamento, com as dimensões do conteúdo final          |
-| `Button`          | `default` para a ação principal; `outline` para as demais |
+| Componente          | Uso                                                       |
+| ------------------- | --------------------------------------------------------- |
+| `AppShell`          | Estrutura das páginas: menu, cabeçalho e conteúdo         |
+| `PageHeader`        | Título, descrição e ações; um por página                  |
+| `Section`           | Bloco com rótulo e linha superior                         |
+| `StatusIndicator`   | Estado com forma, cor e texto                             |
+| `EmptyState`        | Ausência de dados, com motivo e próximo passo             |
+| `ErrorState`        | Falha, com ação de recuperação                            |
+| `InlineError`       | Falha de uma parte da página, com nova tentativa          |
+| `Field`             | Rótulo, dica e erro ligados ao controle                   |
+| `FormDialog`        | Formulário curto sem sair da página                       |
+| `ConfirmDialog`     | Exclusão; explica o motivo quando está bloqueada          |
+| `DetailList`        | Pares de rótulo e valor                                   |
+| `IndicatorList`     | Números de destaque da visão geral                        |
+| `ExternalLink`      | Link para fora do Poke; avisa que abre em nova aba        |
+| `RecordLink`        | Nome de um registro que abre sua página                   |
+| `FilteredList`      | Lista com pesquisa, filtros, paginação e todos os estados |
+| `PagedSection`      | Registros de outro módulo na página do projeto            |
+| `SelectionList`     | Escolha de vários itens para importar                     |
+| `CatalogLinkFields` | Escolha de projeto e componente                           |
+| `ConfirmButton`     | Botão de exclusão com sua confirmação                     |
+| `MarkdownText`      | Markdown sem HTML, com diagramas nas cores do tema        |
+| `SearchDialog`      | Pesquisa em todos os módulos; fica presa ao topo          |
+| `RepositoryTabs`    | Abas; a lista rola na horizontal em telas estreitas       |
+| `Pagination`        | Aparece só quando há mais de uma página                   |
+| `Skeleton`          | Carregamento, com as dimensões do conteúdo final          |
+| `Button`            | `default` para a ação principal; `outline` para as demais |
 
 ## Estados
 
-- **Foco:** contorno de 2 px na cor `primary`, com 2 px de afastamento. Nunca remova.
+- **Foco:** contorno de 2 px na cor `primary`, com 2 px de afastamento. Nunca remova. Ao fechar um diálogo, o foco volta ao botão que o abriu.
 - **Carregando:** esqueleto no local do conteúdo, anunciado a leitores de tela.
 - **Vazio:** diz o que falta, por quê e o que fazer agora.
 - **Erro:** mensagem sem detalhes internos e um botão para tentar de novo.
 - **Validação:** o erro aparece no campo e o foco vai para o primeiro inválido.
 - **Sucesso:** toast breve com o nome do registro. Erros nunca ficam só em toast.
 - **Integração sem conexão:** explica o motivo e leva à configuração, em vez de só oferecer nova tentativa.
-- **Módulo futuro:** marcado como "Em breve", sem controles que não funcionam.
 
 ## Movimento
 

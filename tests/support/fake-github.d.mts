@@ -5,7 +5,11 @@ interface FakeRepository {
 }
 
 export function createFakeGitHub(): {
-  state: { requests: string[]; repositories: FakeRepository[] };
+  state: {
+    requests: string[];
+    repositories: FakeRepository[];
+    files: Record<string, string>;
+  };
   reset(): void;
   listen(port?: number): Promise<string>;
   close(): Promise<void>;

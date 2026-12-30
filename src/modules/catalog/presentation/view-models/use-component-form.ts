@@ -6,7 +6,7 @@ import type { ComponentDto } from "../../application/dtos/catalog-dtos";
 import { componentFormSchema } from "../../application/schemas/component-schemas";
 import { slugify } from "../../domain/slug";
 import { useSaveComponent } from "../hooks/use-catalog-queries";
-import { applyServerErrors } from "./apply-server-errors";
+import { applyServerErrors } from "@/shared/forms/apply-server-errors";
 
 interface Options {
   projectId: string;

@@ -6,7 +6,13 @@ import { MobileMenu } from "./mobile-menu";
 import { Sidebar } from "./sidebar";
 import { ThemeToggle } from "./theme-toggle";
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  headerActions,
+  children,
+}: {
+  headerActions?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <TooltipProvider>
       <a
@@ -25,6 +31,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Breadcrumbs />
               </Suspense>
             </div>
+            {headerActions}
             <ThemeToggle />
           </header>
           <main

@@ -25,6 +25,7 @@ Leia [docs/development/PROGRESS.md](docs/development/PROGRESS.md) antes de come�
 - Instale dependências só na sprint que as usa. Consulte os [ADRs](docs/adr/) antes de atualizar Prisma, TypeScript ou jsdom.
 - Módulos novos seguem `src/modules/catalog`. Endpoints usam `handleRoute`, `parseQuery` e `parseBody`; erros são `AppError` com código, traduzido na interface.
 - Serviços externos ficam em `src/integrations`, atrás de um contrato de domínio, com timeout e erros `provider_*`.
+- Endereços informados pela pessoa usuária só são acessados por `src/integrations/http-probe`, que bloqueia SSRF.
 - Migrations aplicadas não são editadas; crie outra.
 - Nunca apresente dados fictícios como reais.
 - Leia [docs/ux/design-system.md](docs/ux/design-system.md) antes de alterar a interface. Use os tokens, nunca cores soltas. Textos ficam em `src/shared/i18n/pt-BR.ts`.

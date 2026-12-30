@@ -18,7 +18,14 @@ export interface ProjectListParams {
   page: number;
 }
 
+/** Largest page the API returns. */
+const MAX_OPTIONS = 100;
+
 export const projectsApi = {
+  listOptions: () =>
+    apiRequest<Page<ProjectDto>>(
+      `/api/projects?${toQuery({ pageSize: MAX_OPTIONS })}`,
+    ),
   list: (params: ProjectListParams) =>
     apiRequest<Page<ProjectDto>>(`/api/projects?${toQuery({ ...params })}`),
   create: (body: ProjectFormData) =>
@@ -30,6 +37,10 @@ export const projectsApi = {
 };
 
 export const componentsApi = {
+  listOptions: (projectId: string) =>
+    apiRequest<Page<ComponentDto>>(
+      `/api/components?${toQuery({ projectId, pageSize: MAX_OPTIONS })}`,
+    ),
   list: (projectId: string, page: number) =>
     apiRequest<Page<ComponentDto>>(
       `/api/components?${toQuery({ projectId, page })}`,

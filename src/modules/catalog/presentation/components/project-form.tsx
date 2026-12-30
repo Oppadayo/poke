@@ -7,7 +7,7 @@ import { Input, Select, Textarea } from "@/shared/components/ui/form-controls";
 import { messages } from "@/shared/i18n";
 import type { ProjectDto } from "../../application/dtos/catalog-dtos";
 import { useProjectForm } from "../view-models/use-project-form";
-import { FormFooter } from "./form-footer";
+import { FormFooter } from "@/shared/components/common/form-footer";
 
 const { fields, statuses, slugHint, createProject } = messages.catalog;
 

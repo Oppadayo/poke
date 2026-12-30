@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { cn } from "@/shared/utils/cn";
+import { RecordLink } from "@/shared/components/common/record-link";
 
 export function RepositoryLink({
   repository,
@@ -9,14 +8,8 @@ export function RepositoryLink({
   className?: string;
 }) {
   return (
-    <Link
-      href={`/repositories/${repository.id}`}
-      className={cn(
-        "font-medium wrap-anywhere underline decoration-input underline-offset-4 hover:decoration-foreground",
-        className,
-      )}
-    >
+    <RecordLink href={`/repositories/${repository.id}`} className={className}>
       {repository.fullName}
-    </Link>
+    </RecordLink>
   );
 }

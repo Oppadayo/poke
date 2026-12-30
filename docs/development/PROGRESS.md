@@ -1,7 +1,7 @@
 # Progresso
 
-**Atualizado em:** 2026-12-29
-**Situação:** Sprint 4 em andamento.
+**Atualizado em:** 2026-12-30
+**Situação:** Sprint 5 em andamento.
 
 ## Sprints
 
@@ -9,6 +9,7 @@
 - **Sprint 1, Interface base:** concluída e aprovada.
 - **Sprint 2, Software Catalog:** concluída e aprovada.
 - **Sprint 3, Integração GitHub:** concluída e aprovada. Verificada com um GitHub simulado e leituras públicas reais; falta conectar com um token real.
+- **Sprint 4, Documentação e ambientes:** concluída e aprovada.
 
 ## Arquivos importantes
 
@@ -19,13 +20,14 @@
 - `src/core/http/route-handler.ts`: validação e erros dos endpoints.
 - `src/modules/integrations/domain/git-provider.ts`: contrato dos provedores Git.
 - `src/integrations/github/`: adapter do GitHub.
-- `src/shared/navigation/modules.ts`: módulos e disponibilidade.
+- `src/integrations/http-probe/`: verificação de endereços e proteção contra SSRF.
+- `src/shared/navigation/modules.ts`: módulos do menu.
 - `src/shared/i18n/pt-BR.ts`: textos da interface.
 - `tests/e2e/serve.mjs`: sobe o E2E em um banco limpo.
 
 ## Decisões técnicas
 
-- ADRs [0001](../adr/0001-modular-monolith.md), [0002](../adr/0002-prisma-7-with-sqlite.md), [0003](../adr/0003-pinned-toolchain.md), [0004](../adr/0004-catalog-data-flow.md) e [0005](../adr/0005-github-integration.md).
+- ADRs [0001](../adr/0001-modular-monolith.md), [0002](../adr/0002-prisma-7-with-sqlite.md), [0003](../adr/0003-pinned-toolchain.md), [0004](../adr/0004-catalog-data-flow.md), [0005](../adr/0005-github-integration.md) e [0006](../adr/0006-documentation-and-health-checks.md).
 - Preferências no `localStorage`, aplicadas por script no `<head>` antes da primeira pintura.
 - Menu lateral próprio em vez do `sidebar` do Shadcn.
 - Projeto com componentes não pode ser excluído. O slug do componente é único no projeto.
@@ -41,10 +43,12 @@
 - A pesquisa na descrição diferencia acentos; no nome, não.
 - A trilha mostra o slug do projeto, não o nome.
 - Os seletores de projeto e componente listam até 100 opções.
-- Imagens com caminho relativo no README de repositórios privados aparecem só como texto alternativo.
-- HTML dentro do README é descartado.
+- Imagens com caminho relativo em arquivos de repositórios privados aparecem só como texto alternativo.
+- HTML dentro do Markdown é descartado.
+- A trilha de documentos e ambientes mostra "Detalhes", não o nome.
+- As verificações de ambientes são manuais, e o histórico não tem limpeza automática.
 
 ## Próximas ações
 
 1. Conectar com um token real, conforme [Conectar o GitHub](github.md).
-2. Concluir a Sprint 4.
+2. Concluir a Sprint 5 e validar a v0.1.0.

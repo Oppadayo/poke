@@ -4,6 +4,8 @@ export type AppErrorCode =
   | "not_found"
   | "conflict"
   | "project_has_components"
+  | "project_has_documentation"
+  | "component_has_environments"
   | "integration_not_configured"
   | "integration_not_connected"
   | "sync_in_progress"
